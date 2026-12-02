@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convoy-Einladung – FREQ</title>
+<meta name="description" content="Du wurdest zu einem FREQ-Convoy eingeladen.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../bild/freq-touch.png">
+<!-- Landeseite des Convoy-Links (F11, App: src/services/convoyLink.ts im FREQ-Repo, dort web/c/index.html).
+     Eigenständig gestaltet (ohne stil.css). Nichts wird gespeichert oder gesendet; der Admin entscheidet in der App. -->
+<style>
+  :root { color-scheme: dark; --grund: #000; --text: #f5f5f7; --leise: #a1a1a6; --cyan: #2cb8e3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--grund); color: var(--text);
+         font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         display: grid; place-items: center; padding: 24px 16px; }
+  main { max-width: 440px; width: 100%; text-align: center; }
+  img { width: 72px; height: 72px; }
+  h1 { font-size: 26px; margin: 16px 0 8px; }
+  p { color: var(--leise); margin: 0 0 16px; }
+  .knopf { display: inline-block; margin: 8px 0 20px; padding: 14px 28px; border-radius: 999px;
+           background: var(--cyan); color: #00131b; font-weight: 600; text-decoration: none; }
+  .knopf:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  a.leise { color: var(--leise); }
+</style>
+</head>
+<body>
+<main id="inhalt">
+<img src="../bild/freq-logo.png" alt="FREQ">
+<h1 data-de="Convoy-Einladung" data-en="Convoy invitation">Convoy-Einladung</h1>
+<p data-de="Du wurdest zu einem FREQ-Convoy eingeladen. Öffne den Link in FREQ – der Admin bekommt deine Anfrage und entscheidet, ob du mitfährst." data-en="You were invited to a FREQ convoy. Open the link in FREQ – the admin gets your request and decides whether you ride along.">Du wurdest zu einem FREQ-Convoy eingeladen. Öffne den Link in FREQ – der Admin bekommt deine Anfrage und entscheidet, ob du mitfährst.</p>
+<a id="convoy-oeffnen" class="knopf" href="../index.html" data-de="In FREQ öffnen" data-en="Open in FREQ">In FREQ öffnen</a>
+<p id="convoy-kaputt" hidden data-de="Dieser Link ist unvollständig. Bitte frag nach einem neuen." data-en="This link is incomplete. Please ask for a new one.">Dieser Link ist unvollständig. Bitte frag nach einem neuen.</p>
+<p data-de="Noch kein FREQ? Installiere die App, melde dich an und tippe den Link danach noch einmal an." data-en="No FREQ yet? Install the app, sign in, and tap the link again afterwards.">Noch kein FREQ? Installiere die App, melde dich an und tippe den Link danach noch einmal an.</p>
+<p><a class="leise" href="../index.html" data-de="Mehr über FREQ" data-en="More about FREQ">Mehr über FREQ</a></p>
+</main>
+<script src="convoy-link.js" defer></script>
+</body>
+</html>
