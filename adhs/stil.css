@@ -1,0 +1,119 @@
+/*
+ * Verein ADHS bis hochbegabt – gemeinsames Aussehen aller Seiten.
+ * Farben: Papier #F6EFE4, Karte #FFFBF4, Linie #D9CBB8, Schrift #241A1F,
+ *         Zwetschke #6E2B47 (Knöpfe, Links), Moos #4D6238, Salbei #DCE3CC.
+ * Schriften liegen im Ordner "schrift" (nichts wird von Google geladen).
+ */
+@font-face{font-family:"Young Serif";font-style:normal;font-weight:400;font-display:swap;src:url(schrift/young-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400;font-display:swap;src:url(schrift/source-sans-3-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:600;font-display:swap;src:url(schrift/source-sans-3-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:700;font-display:swap;src:url(schrift/source-sans-3-latin-700-normal.woff2) format("woff2")}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#F6EFE4;color:#241A1F;font-family:"Source Sans 3",Arial,sans-serif;font-size:19px;line-height:1.6}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;margin:0}
+p{margin:0}
+a{color:#6E2B47}
+a:hover{color:#561F38}
+a:focus-visible{outline:3px solid #4D6238;outline-offset:3px;border-radius:4px}
+
+.innen{max-width:1160px;margin:0 auto;padding-left:max(20px,4vw);padding-right:max(20px,4vw)}
+
+/* Kopf */
+.kopf{background:#F6EFE4;border-bottom:1px solid #D9CBB8}
+.kopf .innen{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-top:14px;padding-bottom:14px}
+.wortmarke{display:flex;flex-direction:column;text-decoration:none;color:#241A1F;line-height:1.1}
+.wortmarke small{font-size:14px;font-weight:600;color:#5C4F54;letter-spacing:.02em}
+.wortmarke span{font-family:"Young Serif",Georgia,serif;font-size:25px;color:#6E2B47}
+.menue{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;font-size:17px;font-weight:600}
+.menue a{display:inline-flex;align-items:center;min-height:44px;color:#241A1F;text-decoration:none}
+.menue a:hover{color:#6E2B47}
+.menue .knopf{padding:0 20px;background:#6E2B47;color:#FFFBF4;border-radius:12px}
+.menue .knopf:hover{background:#561F38;color:#FFFBF4}
+@media (max-width:640px){.menue .nur-breit{display:none}.wortmarke span{font-size:21px}}
+
+/* Knöpfe */
+.knoepfe{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.knopf-voll,.knopf-rand{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:12px;font-weight:700;text-decoration:none}
+.knopf-voll{background:#6E2B47;color:#FFFBF4}
+.knopf-voll:hover{background:#561F38;color:#FFFBF4}
+.knopf-rand{border:2px solid #6E2B47;color:#6E2B47}
+
+/* Start */
+.start .innen{display:flex;flex-wrap:wrap;align-items:center;gap:40px 56px;padding-top:clamp(28px,6vw,64px);padding-bottom:72px}
+.start-text{flex:1 1 460px;min-width:0}
+.start-ort{font-size:17px;font-weight:600;color:#5C4F54;margin-bottom:16px}
+.start h1{font-size:clamp(36px,7vw,54px);line-height:1.06;letter-spacing:-.01em;color:#241A1F}
+.start-lead{font-size:22px;line-height:1.5;margin:24px 0 28px;max-width:32em}
+.start-lead strong{font-weight:600}
+.merkmale{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
+.merkmale li{font-size:16px;font-weight:600;color:#4D6238;background:#DCE3CC;border-radius:999px;padding:6px 14px}
+.start-bild{flex:1 1 420px;min-width:0;margin:0}
+.start-bild img{width:100%;height:clamp(300px,52vw,540px);object-fit:cover;object-position:54% 60%;border-radius:18px}
+
+/* Abschnitte */
+.abschnitt{padding-top:80px;padding-bottom:80px}
+.vorzeile{font-size:17px;font-weight:700;color:#4D6238;margin-bottom:8px}
+.abschnitt h2{font-size:clamp(30px,5.6vw,42px);line-height:1.15;margin-bottom:36px;max-width:20em}
+.hell{background:#FFFBF4;border-top:1px solid #D9CBB8;border-bottom:1px solid #D9CBB8}
+.salbei{background:#DCE3CC}
+.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.karte{background:#F6EFE4;border-radius:14px;padding:28px}
+.karte h3{font-size:24px;color:#6E2B47;margin-bottom:10px}
+.spalte{border-top:4px solid #4D6238;padding-top:20px}
+.spalte h3{font-size:26px;margin-bottom:12px}
+
+/* Wie wir arbeiten */
+.arbeit{display:flex;flex-wrap:wrap;gap:40px 56px;align-items:center}
+.arbeit-text{flex:1 1 420px;min-width:0}
+.arbeit-text h2{margin-bottom:20px}
+.saeulen{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.saeulen li{background:#FFFBF4;border-radius:14px;padding:20px 24px}
+.saeulen b{display:block;font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:23px;margin-bottom:4px}
+.arbeit-bild{flex:1 1 380px;min-width:0;margin:0}
+.arbeit-bild img{width:100%;height:clamp(260px,44vw,500px);object-fit:cover;border-radius:18px}
+.arbeit-bild figcaption{font-size:16px;color:#4D6238;font-weight:600;margin-top:10px}
+
+/* Team */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:24px}
+.person{background:#FFFBF4;border:1px solid #D9CBB8;border-radius:14px;padding:24px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.person img{width:160px;height:213px;object-fit:cover;border-radius:10px}
+.person div{flex:1 1 200px;min-width:0}
+.person h3{font-size:26px}
+.rolle{font-weight:700;color:#6E2B47;margin-bottom:10px}
+
+/* Kontakt */
+.kontakt-feld{background:#6E2B47;color:#FFFBF4;border-radius:18px;padding:clamp(28px,6vw,56px);display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.kontakt-feld h2{color:#FFFBF4;margin-bottom:16px}
+.kontakt-feld > div:first-child{flex:1 1 340px;min-width:0}
+.kontakt-feld > div:first-child p{color:#F3E6EC}
+.wege{flex:1 1 420px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px 32px}
+.wege p.etikett{font-size:16px;font-weight:700;color:#E6B6CB}
+.wege a{display:inline-flex;align-items:center;min-height:44px;color:#FFFBF4;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.wege a.gross{font-size:24px}
+.wege a:hover{text-decoration:underline}
+
+/* Fuß */
+.fuss{background:#241A1F;color:#E9DFD0;font-size:16px}
+.fuss .innen{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:flex-start;padding-top:48px;padding-bottom:48px}
+.fuss .innen > div{flex:1 1 320px;min-width:0}
+.fuss .name{font-family:"Young Serif",Georgia,serif;font-size:22px;color:#F6EFE4;margin-bottom:12px}
+.fuss a{display:inline-block;padding:12px 0;color:#F6EFE4}
+.fuss a:hover{color:#FFFFFF}
+
+/* Unterseiten (Impressum, Datenschutz) */
+.text-seite{max-width:780px;margin:0 auto;padding:56px max(20px,4vw) 88px}
+.text-seite h1{font-size:clamp(34px,6vw,46px);line-height:1.1;margin-bottom:12px}
+.text-seite .stand{color:#5C4F54;font-size:17px;margin-bottom:40px}
+.text-seite h2{font-size:26px;line-height:1.2;margin:40px 0 12px}
+.text-seite p,.text-seite ul{margin:0 0 14px}
+.text-seite ul{padding-left:22px}
+.text-seite dl{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:6px 24px;margin:0 0 14px}
+.text-seite dt{font-weight:700}
+.text-seite dd{margin:0}
+@media (max-width:520px){.text-seite dl{grid-template-columns:1fr}.text-seite dd{margin-bottom:8px}}
+.zurueck{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media (max-width:640px){.kopf .innen{column-gap:12px}}
