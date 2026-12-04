@@ -25,15 +25,19 @@ a:focus-visible{outline:3px solid #4D6238;outline-offset:3px;border-radius:4px}
 /* Kopf */
 .kopf{background:#F6EFE4;border-bottom:1px solid #D9CBB8}
 .kopf .innen{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-top:14px;padding-bottom:14px}
-.wortmarke{display:flex;flex-direction:column;text-decoration:none;color:#241A1F;line-height:1.1}
+/* Logo (Eichhörnchen, vom Verein am 4.12.2026) links neben dem Namen */
+.wortmarke{display:flex;align-items:center;gap:12px;text-decoration:none;color:#241A1F;line-height:1.1}
+.wortmarke img{width:64px;height:64px;flex:none}
+.wortmarke-text{display:flex;flex-direction:column}
 .wortmarke small{font-size:14px;font-weight:600;color:#5C4F54;letter-spacing:.02em}
-.wortmarke span{font-family:"Young Serif",Georgia,serif;font-size:25px;color:#6E2B47}
+.wortmarke-text span{font-family:"Young Serif",Georgia,serif;font-size:25px;color:#6E2B47}
 .menue{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;font-size:17px;font-weight:600}
 .menue a{display:inline-flex;align-items:center;min-height:44px;color:#241A1F;text-decoration:none}
 .menue a:hover{color:#6E2B47}
 .menue .knopf{padding:0 20px;background:#6E2B47;color:#FFFBF4;border-radius:12px}
 .menue .knopf:hover{background:#561F38;color:#FFFBF4}
-@media (max-width:640px){.menue .nur-breit{display:none}.wortmarke span{font-size:21px}}
+/* Handy: Logo, Name und „Kontakt“ bleiben in einer Zeile */
+@media (max-width:640px){.menue .nur-breit{display:none}.wortmarke-text span{font-size:19px}.wortmarke small{font-size:13px}.wortmarke img{width:42px;height:42px}.wortmarke{gap:8px}.menue .knopf{padding:0 14px}}
 
 /* Knöpfe */
 .knoepfe{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
