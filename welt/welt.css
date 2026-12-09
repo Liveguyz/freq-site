@@ -93,7 +93,8 @@ html.nach-fahrt header.kopf {
 }
 .marke { display: flex; align-items: center; gap: 9px; min-height: 44px; text-decoration: none; color: var(--licht); }
 .marke img { width: 30px; height: 30px; }
-.marke b { font-family: var(--titel); font-size: 16px; letter-spacing: 1.5px; font-weight: 700; }
+/* Wortmarke „FREQ“ (Michroma als Pfade, klein-Fassung für unter 40 px Höhe; weiß, im Druck schwarz) */
+.marke img.marke-wort { width: auto; height: 18px; }
 /* Der eine Satz neben dem Logo (nur wo Platz ist) */
 .nutzen {
   flex: 1 1 auto; min-width: 0; margin: 0 8px 0 10px; color: var(--hell); font-size: 14px; line-height: 1.2;
@@ -213,8 +214,11 @@ main { position: relative; z-index: 1; }
 .kapitel.finale .text { text-align: center; display: grid; justify-items: center; max-width: 40rem; }
 .kapitel.finale .aktion { justify-content: center; }
 @media (min-width: 721px) { .kapitel.finale .aktion { flex-wrap: nowrap; } }
-.finale-logo-rahmen { width: min(52vmin, 360px); aspect-ratio: 1 / 1; margin: 0 auto 20px; }
-.finale-logo { position: relative; display: block; width: 100%; height: 100%; }
+.finale-logo-rahmen { width: min(52vmin, 360px); margin: 0 auto 20px; }
+.finale-logo { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; }
+/* Wortmarke unter dem Zeichen: eigenes Bild (bild/freq-wortmarke.svg), nicht maskiert – steht schon, während der Komet zeichnet.
+   Rückt um 5,7 % der Breite unter das Zeichen (dessen Bild hat unten Luft); in sehr kleinen Fenstern bleibt nur das Zeichen. */
+.finale-wort { display: block; width: 100%; height: auto; margin: -5.7% auto 0; }
 /* Das Zeichen (dieselbe Datei wie oben im Kopf, bild/freq-zeichen.svg, viewBox 92 92 840 840) liegt zweimal übereinander:
    ::before zeigt nur den äußeren Teil (Tacho-Bogen und Skala), ::after nur den inneren (die drei Balken). Beide erben --bogen,
    das main.js an .finale-logo setzt (0 … 372deg, ohne Welt 372deg = alles steht).
@@ -314,7 +318,7 @@ footer.fuss span a { display: inline; min-height: 0; text-decoration: underline;
   .kapitel h2 { font-size: clamp(20px, 3.6vw, 28px); }
   .kapitel p { font-size: 14px; }
   .kapitel .beispiel { display: none; }
-  .finale-logo-rahmen { width: 92px; margin-bottom: 4px; }
+  .finale-logo-rahmen { width: 92px; margin-bottom: 4px; } .finale-wort { display: none; }
   .hinweis { display: none; }
   html.mit-js .kapitelnav { gap: 0; }
   .kapitelnav button { width: 44px; height: 24px; }
@@ -556,10 +560,10 @@ html:not(.mit-js) .ue-inhalt { overflow: visible; }
 @media (max-width: 374px) { .kapitel p { font-size: 13.5px; } .kapitel .text, .kapitel.rechts .text, .kapitel.auftakt .text { padding-left: calc(36px + env(safe-area-inset-left)); padding-right: calc(36px + env(safe-area-inset-right)); } }
 @media (max-width: 340px) { .kapitel p { font-size: 13px; } .kapitel h1 { font-size: 20px; } }
 /* Kleine Handys hochkant (bis 600 px Höhe): das Logo am Schluss kleiner, damit Überschrift, Satz mit Preisen und Stand zwischen Kopf und Dock passen */
-@media (max-width: 720px) and (max-height: 600px) and (orientation: portrait) { .finale-logo-rahmen { width: 84px; margin-bottom: 6px; } }
-@media (max-height: 340px) and (orientation: landscape) { .finale-logo-rahmen { width: 46px; } }
+@media (max-width: 720px) and (max-height: 600px) and (orientation: portrait) { .finale-logo-rahmen { width: 84px; margin-bottom: 6px; } .finale-wort { display: none; } }
+@media (max-height: 340px) and (orientation: landscape) { .finale-logo-rahmen { width: 46px; } .finale-wort { display: none; } }
 /* Kleinstes Querformat (altes 320er-Handy quer, Adresszeile eingeblendet): Kopf ohne Schriftzug */
-@media (max-height: 460px) and (orientation: landscape) and (max-width: 560px) { header.kopf .marke b { display: none; } }
+@media (max-height: 460px) and (orientation: landscape) and (max-width: 560px) { header.kopf .marke img.marke-wort { display: none; } }
 
 /* ── Abschnitt „Was FREQ kann“: Rahmen (die Kacheln selbst: kacheln.css, lädt nach) ── */
 .funktionen {
@@ -582,6 +586,7 @@ html:not(.mit-js) .ue-inhalt { overflow: visible; }
   canvas#welt, .kapitelnav, .dock, .hinweis, .spar, header.kopf .schalter, .fk-fuss, dialog.ueberblick .ue-zu, .springen { display: none !important; }
   header.kopf { position: static; padding: 0 0 12px; }
   .marke { color: #111; }
+  .marke img.marke-wort, .finale-wort { filter: brightness(0); }
   .kapitel { min-height: 0; break-inside: avoid; margin: 0 0 18px; }
   .kapitel .bild, .kapitel.live .bild, .kapitel.nur-welt .bild { display: block; position: static; opacity: 1; height: auto; max-height: 70mm; margin: 0 0 8px; }
   .kapitel .bild img { height: 70mm; }

@@ -32,7 +32,8 @@ header.kopf {
 }
 .marke { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
 .marke img { width: 30px; height: auto; display: block; }
-.marke b { font-family: var(--titel); font-size: 16px; letter-spacing: 1.5px; font-weight: 700; }
+/* Wortmarke „FREQ“ (Michroma als Pfade, klein-Fassung für unter 40 px Höhe; weiß, im Druck schwarz) */
+.marke img.marke-wort { width: auto; height: 18px; }
 nav.sprachen a { color: var(--neben); text-decoration: none; margin-left: 10px; font-size: 14px; }
 nav.sprachen a.aktiv { color: var(--akzent); }
 .held { padding: 48px 0 24px; }
@@ -219,6 +220,7 @@ footer a { text-decoration: none; }
 footer a:hover { color: var(--text); }
 @media print {
   header.kopf { position: static; background: none; } .nach-oben, .inhalt { display: none; }
+  .marke img.marke-wort { filter: brightness(0); }
   body { background: #fff; color: #000; } main p, main li, main td, main b, main th, main h1, main h2 { color: #000; }
 }
 
