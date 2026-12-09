@@ -216,6 +216,9 @@ main { position: relative; z-index: 1; }
 /* Rahmen: läuft die Szene, setzen erst Lichtpunkte das Zeichen zusammen (welt/quelle/rahmen.js), dann blendet das echte Logo
    darüber ein – main.js setzt --licht (0 … 1). Ohne Szene gibt es --licht nicht: Logo und Wortmarke stehen einfach da. */
 .finale-logo-rahmen { opacity: var(--licht, 1); }
+/* … und der Text darunter kommt erst, wenn die Punkte oben angekommen sind (--schrift am Abschnitt, 0 … 1; ohne Szene 1) */
+.kapitel.finale .text > h2, .kapitel.finale .text > p, .kapitel.finale .text > .aktion { opacity: var(--schrift, 1); }
+.kapitel.finale.schrift-aus .platz a, .kapitel.finale.schrift-aus .platz button { pointer-events: none !important; }
 .finale-logo { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; }
 /* Wortmarke unter dem Zeichen: eigenes Bild (bild/freq-wortmarke.svg), nicht maskiert – steht schon, während der Komet zeichnet.
    Rückt um 5,7 % der Breite unter das Zeichen (dessen Bild hat unten Luft); in sehr kleinen Fenstern bleibt nur das Zeichen. */
