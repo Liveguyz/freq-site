@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#02040a">
+<title>FREQ – Probe „Nachtfunk“ (Einstieg und Ziel, Texte sind Platzhalter)</title>
+<link rel="icon" href="../../bild/favicon.svg" type="image/svg+xml">
+<!--
+  PROBE, nicht Teil der Website (Luka 09.12.2026: „A und danach Neubau“): Einstieg und Ziel im Stil „Nachtfunk“.
+  – Einstieg: der Tacho-Bogen des Zeichens steht als Tor über der Straße und füllt sich mit der Fahrt.
+  – Ziel: die Rücklichter lösen sich in Punkte auf und setzen das Zeichen zusammen (Bogen nach unten offen, links Cyan,
+    über Violett, rechts Rot; Balken links kurz, Mitte lang, rechts mittel).
+  – Alle Texte sind Platzhalter. Keine echten Orte: die Anzeige oben rechts zählt eine erfundene Strecke.
+  Quelle: Repo freq-web-3d, probe/nachtfunk/ (quelle.js → nachtfunk.js mit bau.sh).
+-->
+<style>
+@font-face { font-family: "FREQ Titel"; font-style: normal; font-weight: 700; font-display: swap; src: url("../../schrift/saira-expanded-bold.woff2") format("woff2"); }
+:root { --cyan: #3de0f7; --licht: #eef7fb; --leise: #9fb2c2; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+* { box-sizing: border-box; }
+html { background: #02040a; color: var(--licht); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+#buehne { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; display: block; z-index: 0; }
+html.ohne-webgl #buehne { display: none; }
+html.ohne-webgl body { background: radial-gradient(120% 80% at 60% 20%, #0b2030, #02040a 70%); }
+
+/* Kopf: Zeichen und Wortmarke, der Probe-Hinweis, die laufende Anzeige (erfundene Strecke, keine Koordinaten) */
+.kopf { position: fixed; left: 0; right: 0; top: 0; z-index: 5; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: calc(22px + env(safe-area-inset-top)) calc(28px + env(safe-area-inset-right)) 0 calc(28px + env(safe-area-inset-left)); pointer-events: none; }
+.marke { display: flex; align-items: center; gap: 11px; pointer-events: auto; min-height: 44px; }
+.marke img { height: 30px; width: auto; display: block; }
+.marke img + img { height: 15px; }
+.probe { margin: 6px 0 0; padding: 7px 14px; border: 1px solid rgba(255, 196, 61, 0.75); border-radius: 999px; background: rgba(20, 14, 2, 0.82); color: #ffd36b; font: 600 11px/1.3 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; text-align: center; }
+.anzeige { margin: 8px 0 0; font: 500 11px/1.6 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; text-align: right; white-space: pre; color: #dff6ff; opacity: 0.8; min-width: 15em; }
+
+/* Stationen: lange Abschnitte geben die Scroll-Strecke; ihr Text steht fest über der Bühne und blendet mit der Fahrt */
+main { position: relative; z-index: 2; }
+.station { position: relative; }
+#einstieg { height: 190vh; } #fahrt { height: 170vh; } #ziel { height: 240vh; }
+.text { position: fixed; left: calc(44px + env(safe-area-inset-left)); bottom: calc(120px + env(safe-area-inset-bottom)); max-width: 33rem; opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.text.rechts { left: auto; right: calc(44px + env(safe-area-inset-right)); text-align: right; }
+.text.da { visibility: visible; }
+#einstieg .text { bottom: auto; top: 24vh; opacity: 1; visibility: visible; }
+.platzhalter { display: inline-block; margin: 0 0 14px; padding: 3px 9px; border: 1px dashed rgba(255, 211, 107, 0.8); border-radius: 6px; color: #ffd36b; font: 600 11px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+h1, h2 { margin: 0; font-family: "FREQ Titel", -apple-system, "Segoe UI", sans-serif; font-weight: 700; letter-spacing: 0.005em; line-height: 1.04; color: #fff; text-shadow: 0 2px 30px rgba(2, 4, 10, 0.8); }
+h1 { font-size: clamp(30px, 4.3vw, 58px); } h2 { font-size: clamp(26px, 3.4vw, 46px); }
+.text p.satz { margin: 18px 0 0; color: #b9c9d6; max-width: 27rem; text-shadow: 0 1px 14px rgba(2, 4, 10, 0.9); }
+.text.rechts p.satz { margin-left: auto; }
+.taste { display: inline-flex; align-items: center; height: 46px; margin-top: 22px; padding: 0 22px; border-radius: 999px; background: var(--cyan); color: #06252d; font: 700 13px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.wort { display: block; height: 26px; width: auto; margin: 0 0 20px; }
+
+/* Fuß: Zähler links, der kleine Tacho-Bogen als Fortschritt in der Mitte, Hinweis rechts */
+.fuss { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 calc(28px + env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) calc(28px + env(safe-area-inset-left)); pointer-events: none; font: 500 11px/1.6 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #dff6ff; }
+.fuss .zaehler { color: var(--cyan); min-width: 9em; }
+.fuss .hinweis { min-width: 9em; text-align: right; opacity: 0.7; transition: opacity 0.4s; }
+.fuss svg { width: 76px; height: 62px; display: block; overflow: visible; }
+html.gefahren .fuss .hinweis { opacity: 0; }
+
+@media (max-width: 720px) {
+  .kopf { flex-wrap: wrap; padding-left: calc(16px + env(safe-area-inset-left)); padding-right: calc(16px + env(safe-area-inset-right)); }
+  .probe { order: 3; flex: 1 1 100%; font-size: 10px; }
+  .anzeige { font-size: 10px; min-width: 0; }
+  .text, .text.rechts { left: calc(20px + env(safe-area-inset-left)); right: calc(20px + env(safe-area-inset-right)); bottom: calc(104px + env(safe-area-inset-bottom)); text-align: left; }
+  #einstieg .text { top: auto; bottom: calc(104px + env(safe-area-inset-bottom)); }   /* hochkant steht das Tor oben, der Text darunter */
+  .text.rechts p.satz { margin-left: 0; }
+  .fuss { padding-left: calc(16px + env(safe-area-inset-left)); padding-right: calc(16px + env(safe-area-inset-right)); }
+  .fuss .hinweis { display: none; }
+}
+/* „Bewegung reduzieren“: keine Fahrt. Die Bühne zeigt je Abschnitt ein stehendes Bild, der Text steht im Fluss der Seite. */
+@media (prefers-reduced-motion: reduce) {
+  #einstieg, #fahrt, #ziel { height: auto; min-height: 100vh; display: flex; align-items: center; }
+  .text, .text.rechts, #einstieg .text { position: static; opacity: 1; visibility: visible; margin: 0 calc(44px + env(safe-area-inset-left)); text-align: left; }
+  .fuss .hinweis { display: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="buehne" aria-hidden="true"></canvas>
+<header class="kopf">
+  <a class="marke" href="../../" aria-label="FREQ, zur Startseite"><img src="../../bild/freq-zeichen.svg" alt="" width="30" height="30"><img src="../../bild/freq-wortmarke.svg" alt="FREQ" width="56" height="15"></a>
+  <p class="probe">Probe · Neubau „Nachtfunk“ · alle Texte sind Platzhalter</p>
+  <p class="anzeige" id="anzeige" aria-hidden="true">STRECKE 00 · KM 000,0
+KANAL 00 · NACHT</p>
+</header>
+<main>
+  <section class="station" id="einstieg" aria-labelledby="t-einstieg">
+    <div class="text">
+      <p class="platzhalter">Platzhalter · Überschrift der heutigen Seite</p>
+      <h1 id="t-einstieg">Gemeinsam fahren.<br>Gemeinsam funken.</h1>
+      <p class="satz">Platzhalter: Hier steht später der eine Satz zum Einstieg.</p>
+    </div>
+  </section>
+  <section class="station" id="fahrt" aria-labelledby="t-fahrt">
+    <div class="text rechts">
+      <p class="platzhalter">Platzhalter</p>
+      <h2 id="t-fahrt">Hier folgt<br>die Fahrt.</h2>
+      <p class="satz">Platzhalter: Zwischen Einstieg und Ziel liegen später die Kapitel. Diese Probe zeigt nur Anfang und Ende.</p>
+    </div>
+  </section>
+  <section class="station" id="ziel" aria-labelledby="t-ziel">
+    <div class="text">
+      <img class="wort" src="../../bild/freq-wortmarke.svg" alt="FREQ" width="97" height="26">
+      <p class="platzhalter">Platzhalter</p>
+      <h2 id="t-ziel">Überschrift<br>am Ziel.</h2>
+      <p class="satz">Platzhalter: Hier steht später der Schluss mit der Taste.</p>
+      <span class="taste" aria-hidden="true">Platzhalter-Taste</span>
+    </div>
+  </section>
+</main>
+<footer class="fuss" aria-hidden="true">
+  <span class="zaehler" id="zaehler">00 / 08</span>
+  <!-- Der Bogen des Zeichens als Fortschritt: 240°, unten offen, füllt sich von links (Cyan) über Violett nach rechts (Rot) -->
+  <svg viewBox="-50 -50 100 82" role="presentation">
+    <defs><linearGradient id="bogenfarbe" gradientUnits="userSpaceOnUse" x1="-40" y1="0" x2="40" y2="0"><stop offset="0" stop-color="#0EA5E9"/><stop offset="0.62" stop-color="#3DE0F7"/><stop offset="0.8" stop-color="#A07CFF"/><stop offset="0.93" stop-color="#FF3B30"/></linearGradient></defs>
+    <path d="M -34.64 20 A 40 40 0 1 1 34.64 20" fill="none" stroke="rgba(223,246,255,0.22)" stroke-width="5" stroke-linecap="round"/>
+    <path id="bogen" d="M -34.64 20 A 40 40 0 1 1 34.64 20" fill="none" stroke="url(#bogenfarbe)" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+  </svg>
+  <span class="hinweis">Scrollen = fahren</span>
+</footer>
+<script src="nachtfunk.js" defer></script>
+</body>
+</html>
