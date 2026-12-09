@@ -87,10 +87,10 @@ header.kopf::before {
   transition: opacity 0.25s;
 }
 html.nach-fahrt header.kopf::before { opacity: 0; }
-html.nach-fahrt header.kopf {
-  background: rgba(11, 13, 15, 0.86); border-bottom-color: var(--rand);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-}
+/* Stufe A2 (09.12.2026): keine Unschärfe hinter Kopf, Tasten und Knöpfen mehr (backdrop-filter). Über der bewegten Welt muss
+   der Browser dafür in jedem Bild den Hintergrund jeder Fläche neu weichzeichnen; am 120-Hz-Schirm kostete das Bilder.
+   Stattdessen eine dunklere, fast deckende Fläche – der Text darauf bleibt gleich gut lesbar. */
+html.nach-fahrt header.kopf { background: rgba(11, 13, 15, 0.95); border-bottom-color: var(--rand); }
 .marke { display: flex; align-items: center; gap: 9px; min-height: 44px; text-decoration: none; color: var(--licht); }
 .marke img { width: 30px; height: 30px; }
 /* Wortmarke „FREQ“ (Michroma als Pfade, klein-Fassung für unter 40 px Höhe; weiß, im Druck schwarz) */
@@ -106,22 +106,20 @@ html.nach-fahrt header.kopf {
 .taste {
   position: relative; height: 36px; padding: 0 14px; border-radius: 999px; flex: none;
   display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap;
-  background: rgba(22, 24, 28, 0.72); border: 1px solid var(--rand); color: var(--licht); text-decoration: none;
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  background: rgba(17, 19, 23, 0.88); border: 1px solid var(--rand); color: var(--licht); text-decoration: none;
   font: 600 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; cursor: pointer;
   transition: background-color 0.15s, border-color 0.15s;
 }
 .taste::after { content: ""; position: absolute; inset: -4px; }   /* Tippfläche 44 px */
 .taste:hover { border-color: rgba(255, 255, 255, 0.3); }
-.taste.haupt { background: var(--cyan); border-color: transparent; color: #06252d; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.taste.haupt { background: var(--cyan); border-color: transparent; color: #06252d; }
 .taste.haupt:hover { background: #54d3f1; border-color: transparent; }
 .taste.gross { height: 46px; padding: 0 22px; font-size: 15px; }
 .taste.gross::after { inset: 0; }
 .schalter { display: flex; align-items: center; gap: 8px; }
 .knopf, nav.sprachen {
   height: 36px; padding: 0 12px; border-radius: 999px;
-  background: rgba(22, 24, 28, 0.72); border: 1px solid var(--rand); color: var(--licht);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  background: rgba(17, 19, 23, 0.88); border: 1px solid var(--rand); color: var(--licht);
   display: inline-flex; align-items: center; gap: 7px;
   font: 600 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   cursor: pointer;
@@ -463,7 +461,7 @@ dialog.ueberblick {
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65); overflow: hidden;
 }
 dialog.ueberblick[open] { display: flex; flex-direction: column; animation: ue-auf 0.22s ease-out; }
-dialog.ueberblick::backdrop { background: rgba(6, 8, 10, 0.66); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+dialog.ueberblick::backdrop { background: rgba(6, 8, 10, 0.84); }
 @keyframes ue-auf { from { opacity: 0; transform: translateY(10px); } }
 html.blick-offen { overflow: hidden; }   /* die Seite dahinter steht, solange der Überblick offen ist */
 .ue-kopf { display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 22px; border-bottom: 1px solid var(--rand); flex: none; }
