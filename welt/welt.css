@@ -372,14 +372,16 @@ footer.fuss span a { display: inline; min-height: 0; text-decoration: underline;
   /* Überschriften brechen am breiten Schirm um wie früher („Convoy: alle auf / einer Karte.“); das Ausgleichen der Zeilen
      gab es dort nur am Handy */
   html.buehne .kapitel h1, html.buehne .kapitel h2 { text-wrap: wrap; }
-  /* Überschrift mit kurzem Entschlüsseln beim Eintreten (nur am Desktop, Skript der Seite): die Kopie läuft im Textfluss,
-     der echte Text liegt unsichtbar darunter – bricht sie anders um, rückt der Absatz kurz nach, nichts überlappt */
+  /* Überschrift mit kurzem Entschlüsseln beim Eintreten (nur am Desktop, Skript der Seite): der echte Text bleibt unsichtbar
+     im Fluss und hält Breite und Höhe der Überschrift; die Kopie liegt genau darüber, ihre Wörter haben die Breite der
+     echten (Skript) – sie bricht um wie das Original, nichts darunter rückt (Stufe A, 09.12.2026: keine Layout-Sprünge mehr) */
   html.buehne .kapitel h1 .echt, html.buehne .kapitel h2 .echt { transition: opacity 0.15s; }
   html.buehne .kapitel h1 .echt, html.buehne .kapitel h2 .echt, html.buehne .kapitel h1 .spiel, html.buehne .kapitel h2 .spiel { white-space: pre-line; }
   html.buehne .kapitel h1, html.buehne .kapitel h2 { position: relative; }
-  html.buehne .kapitel h1 .spiel, html.buehne .kapitel h2 .spiel { display: none; color: var(--cyan); }
-  html.buehne .kapitel h1.entschluesselt .echt, html.buehne .kapitel h2.entschluesselt .echt { position: absolute; inset: 0; opacity: 0; }
-  html.buehne .kapitel h1.entschluesselt .spiel, html.buehne .kapitel h2.entschluesselt .spiel { display: block; }
+  html.buehne .kapitel h1 .spiel, html.buehne .kapitel h2 .spiel { display: block; position: absolute; inset: 0; visibility: hidden; color: var(--cyan); }
+  html.buehne .kapitel h1 .spiel .w, html.buehne .kapitel h2 .spiel .w { display: inline-block; white-space: nowrap; text-align: left; }
+  html.buehne .kapitel h1.entschluesselt .echt, html.buehne .kapitel h2.entschluesselt .echt { opacity: 0; }
+  html.buehne .kapitel h1.entschluesselt .spiel, html.buehne .kapitel h2.entschluesselt .spiel { visibility: visible; }
   html.buehne .hinweis { bottom: calc(52px + env(safe-area-inset-bottom)); }
   html.buehne .spar { bottom: calc(108px + env(safe-area-inset-bottom)); }
 }
