@@ -23,8 +23,9 @@
   --cyan: #27c4e8;
   --rot: #e8402a;
   --gruen: #30d158;
-  --mx: 51.9%;
-  --my: 48.0%;
+  /* Mitte des Tacho-Bogens im Bild bild/freq-zeichen.svg (viewBox 92 92 840 840, Ring-Mitte 512/596, Radius 338 = 40,24 %) */
+  --mx: 50%;
+  --my: 60%;
   --bogen: 372deg;
   /* Höhe der Bühne: die GROSSE Ansicht (Browser-Leisten eingefahren) – sie ändert sich beim Scrollen nicht, also springt nichts */
   --buehne: 100vh;
@@ -212,12 +213,35 @@ main { position: relative; z-index: 1; }
 .kapitel.finale .text { text-align: center; display: grid; justify-items: center; max-width: 40rem; }
 .kapitel.finale .aktion { justify-content: center; }
 @media (min-width: 721px) { .kapitel.finale .aktion { flex-wrap: nowrap; } }
-.finale-logo-rahmen { width: min(52vmin, 360px); aspect-ratio: 900 / 893; margin: 0 auto 20px; }
-.finale-logo {
-  width: 100%; height: 100%; object-fit: contain;
-  /* Der Komet der Welt zeichnet den Ring nach (--bogen aus main.js); ohne Welt steht das Logo ganz da (372deg) */
-  -webkit-mask-image: conic-gradient(from 180deg at var(--mx) var(--my), #000 calc(var(--bogen) - 9deg), rgba(0, 0, 0, 0) var(--bogen));
-  mask-image: conic-gradient(from 180deg at var(--mx) var(--my), #000 calc(var(--bogen) - 9deg), rgba(0, 0, 0, 0) var(--bogen));
+.finale-logo-rahmen { width: min(52vmin, 360px); aspect-ratio: 1 / 1; margin: 0 auto 20px; }
+.finale-logo { position: relative; display: block; width: 100%; height: 100%; }
+/* Das Zeichen (dieselbe Datei wie oben im Kopf, bild/freq-zeichen.svg, viewBox 92 92 840 840) liegt zweimal übereinander:
+   ::before zeigt nur den äußeren Teil (Tacho-Bogen und Skala), ::after nur den inneren (die drei Balken). Beide erben --bogen,
+   das main.js an .finale-logo setzt (0 … 372deg, ohne Welt 372deg = alles steht).
+   Bogen: läuft von 240° (unten links, Cyan) im Uhrzeigersinn über oben bis 120° (unten rechts, Rot); der Komet steht bei
+   240° + 0,6452 · --bogen (welt.js). Die Maske beginnt 6° vor dem Bogen (runde Kappe), folgt dem Kometenkopf und streicht in
+   den letzten 12° von --bogen durch die offene Lücke unten (rote Kappe), bis alles steht.
+   Balken: ein Fächer von unterhalb der Balken (512/800) deckt sie von links nach rechts auf, ungefähr mit dem Kometen darüber.
+   Trennung innen/außen bei Radius 224–236 Einheiten um die Ring-Mitte (Balken reichen bis ~207, die Skala beginnt bei 256). */
+.finale-logo::before, .finale-logo::after {
+  content: ""; position: absolute; inset: 0;
+  background: url("../bild/freq-zeichen.svg") center / contain no-repeat;
+}
+.finale-logo::before {
+  --ring: calc(var(--bogen) * 0.6452 + min(var(--bogen), 12deg) * 0.5 + max(0deg, var(--bogen) - 360deg) * 10.5);
+  -webkit-mask-image: conic-gradient(from 234deg at var(--mx) var(--my), #000 calc(var(--ring) - 9deg), rgba(0, 0, 0, 0) var(--ring)),
+    radial-gradient(28.1% 28.1% at var(--mx) var(--my), rgba(0, 0, 0, 0) 94.9%, #000 100%);
+  mask-image: conic-gradient(from 234deg at var(--mx) var(--my), #000 calc(var(--ring) - 9deg), rgba(0, 0, 0, 0) var(--ring)),
+    radial-gradient(28.1% 28.1% at var(--mx) var(--my), rgba(0, 0, 0, 0) 94.9%, #000 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.finale-logo::after {
+  --faecher: calc(max(0deg, var(--bogen) - 70deg) * 0.65 + max(0deg, var(--bogen) - 360deg) * 15);
+  -webkit-mask-image: conic-gradient(from 290deg at 50% 84.3%, #000 calc(var(--faecher) - 9deg), rgba(0, 0, 0, 0) var(--faecher)),
+    radial-gradient(28.1% 28.1% at var(--mx) var(--my), #000 94.9%, rgba(0, 0, 0, 0) 100%);
+  mask-image: conic-gradient(from 290deg at 50% 84.3%, #000 calc(var(--faecher) - 9deg), rgba(0, 0, 0, 0) var(--faecher)),
+    radial-gradient(28.1% 28.1% at var(--mx) var(--my), #000 94.9%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
 }
 /* Niedrige Fenster (Laptop mit Leisten): das Logo kleiner, damit Überschrift, Satz und Aktion zwischen Kopf und Unterkante passen */
 @media (max-height: 800px) and (min-width: 721px) { .finale-logo-rahmen { width: min(36vmin, 280px); margin-bottom: 12px; } .kapitel.finale .aktion { margin-top: 14px; } }
@@ -567,7 +591,7 @@ html:not(.mit-js) .ue-inhalt { overflow: visible; }
   .kapitel p, .kapitel p b { color: #222; font-size: 11pt; }
   .kapitel p.lang { display: block; } .kapitel p.kurz { display: none; }
   .finale-logo-rahmen { width: 30mm; margin: 0 0 8px; }
-  .finale-logo { -webkit-mask-image: none; mask-image: none; }
+  .finale-logo::before, .finale-logo::after { -webkit-mask-image: none; mask-image: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .funktionen, footer.fuss { background: #fff; color: #111; }
   footer.fuss a, .fk-kopf p { color: #333; }
 }
