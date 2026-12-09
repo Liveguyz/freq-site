@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For groups — FREQ</title>
+<meta name="description" content="How FREQ shows the meeting points and speed cameras of your Telegram group: add the bot, agree, stop at any time.">
+<meta name="referrer" content="no-referrer">
+<link rel="alternate" hreflang="de" href="https://freqconvoi.com/gruppen.html">
+<link rel="alternate" hreflang="en" href="https://freqconvoi.com/en/groups.html">
+<link rel="icon" href="../bild/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="../bild/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../bild/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../bild/apple-touch-icon.png">
+<link rel="stylesheet" href="../stil.css">
+<script defer src="../seite.js"></script>
+<script defer src="../gruppen.js"></script>
+</head>
+<body>
+<div class="hülle">
+  <header class="kopf">
+    <a class="marke" href="index.html"><picture><source srcset="../bild/freq-zeichen.svg" type="image/svg+xml"><img src="../bild/freq-zeichen.png" alt="" width="30" height="30"></picture><img class="marke-wort" src="../bild/freq-wortmarke-klein.svg" alt="FREQ" width="67" height="18"></a>
+    <nav class="sprachen"><a href="../gruppen.html">DE</a><a class="aktiv" href="groups.html">EN</a></nav>
+  </header>
+
+  <main>
+    <h1>Connect your group to FREQ</h1>
+    <p>Do you post meeting points or speed cameras in your Telegram group? Then FREQ can show them in the app. The FREQ bot reads new messages of your group and only takes place, time and type – no names, no texts, no photos. You can stop at any time: FREQ then deletes everything from your group at once.</p>
+
+    <h2 id="how-it-works">How it works</h2>
+    <ol>
+      <li>Choose below what FREQ may show and tick the four boxes.</li>
+      <li>Tap the button. Telegram opens and you pick your group. Only admins can do this.</li>
+      <li>FREQ takes a short look at your group. Then the bot posts in the group that it starts.</li>
+    </ol>
+    <form class="gruppen-form" id="group-form" novalidate data-bot="FREQConvoi_bot" data-version="1" data-lang="en"
+     data-need-choice="Please choose what FREQ may show." data-need-all="Please tick all four boxes." data-opening="Opening Telegram …" data-no-bot="The FREQ bot is being set up. Please come back soon.">
+      <fieldset class="wahl"><legend>What may FREQ show?</legend>
+        <label><input type="radio" name="wahl" value="t"> <span>Meeting points</span></label>
+        <label><input type="radio" name="wahl" value="b"> <span>Speed cameras and police</span></label>
+        <label><input type="radio" name="wahl" value="tb"> <span>Both</span></label>
+      </fieldset>
+      <label class="haken"><input id="gf-check-1" class="gf-check" type="checkbox" required> <span>I am an admin of this group.</span></label>
+      <label class="haken"><input id="gf-check-2" class="gf-check" type="checkbox" required> <span>We post our own information, nothing copied from other apps.</span></label>
+      <label class="haken"><input id="gf-check-3" class="gf-check" type="checkbox" required> <span>FREQ may show our meeting points or speed cameras, meeting points with our group name.</span></label>
+      <label class="haken"><input id="gf-check-4" class="gf-check" type="checkbox" required> <span>Removing the bot or /stop means the end: FREQ then deletes everything from our group.</span></label>
+      <button type="submit">Add the bot in Telegram</button>
+      <p class="status" id="gf-status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="form-hinweis">The button opens Telegram, where you pick your group. With it you accept the whole <a href="#declaration-v1">declaration v1</a> below.</p>
+    <p>It also works without this page: add the bot to your group directly in Telegram. It asks there, and an admin confirms with a button. If a member without admin rights adds the bot, it leaves at once.</p>
+
+    <h2 id="what-freq-shows">What FREQ shows</h2>
+    <table class="daten gruppen">
+      <tr><th>What you post</th><th>What FREQ shows</th></tr>
+      <tr><td>Meeting point as a Google Maps link or coordinates</td><td>the meeting point with your group name, up to 4 hours or until “that's it for today”</td></tr>
+      <tr><td>Speed camera or police with a place (location pin, Maps link, coordinates)</td><td>a report “Reported via Telegram” in FREQ Premium, 1 to 2 hours, only in countries where FREQ shows speed cameras</td></tr>
+    </table>
+    <p>FREQ never shows alcohol or drug checks. In Germany, France, Switzerland, Liechtenstein and other countries FREQ shows no speed cameras from groups.</p>
+
+    <h2 id="declaration-v1">Declaration v1</h2>
+    <p>As of 9 December 2026. An admin makes this declaration for the group, with the button on this page or with the bot's button in the group. FREQ stores the version, the time and the way (website or button).</p>
+    <ol>
+      <li><b>Admin:</b> I am an admin of this group and may decide for it.</li>
+      <li><b>Reading along:</b> The FREQ bot may read new messages of our group. From them FREQ only takes place, time and type of meeting points or speed cameras and police. FREQ does not take names, message texts or photos.</li>
+      <li><b>Our own information:</b> What we share we have seen ourselves, or we organise it ourselves. We copy nothing from other apps, maps or lists, for example Waze, Google Maps, Blitzer.de or Radarbot.</li>
+      <li><b>Showing:</b> FREQ may show this information free of charge in the FREQ app, also in the paid version FREQ Premium, as long as the connection exists. FREQ shows meeting points with our group name and speed cameras as “Reported via Telegram”.</li>
+      <li><b>Legal:</b> Our meets are legal. They are not races, and we do not call for speeding or other offences.</li>
+      <li><b>Members:</b> After the start the bot posts a short notice for all members in the group. We keep it visible, ideally pinned. Anyone who does not want FREQ to evaluate their messages sends /optout.</li>
+      <li><b>Stop:</b> Removing the bot or /stop means the end. FREQ then deletes everything that comes from our group at once. What was shown until then was allowed.</li>
+      <li><b>FREQ decides freely:</b> FREQ may decline a group or end the connection without giving reasons. Nobody has a claim that FREQ shows anything.</li>
+    </ol>
+
+    <h2 id="what-freq-stores-about-your-group">What FREQ stores about your group</h2>
+    <ul>
+      <li>Number, name and public link of the group, the number of members, your choice, version and time of the declaration and the state of the connection.</li>
+      <li>About the admin who agreed: no name, only a check value of their Telegram number. With it FREQ can later prove that an admin agreed.</li>
+      <li>After the end FREQ keeps this proof for 3 years and then deletes it.</li>
+      <li>Everything else about privacy is in the <a href="privacy.html">privacy policy</a>.</li>
+    </ul>
+
+    <h2 id="calendar-on-your-website">Calendar on your website</h2>
+    <p>Do you keep your dates in a calendar (iCal, for example Google Calendar), as a JSON list or as events for Google (schema.org) on your website? Then FREQ can read them there every 6 hours. Send the address to <a href="mailto:support@freqconvoi.com">support@freqconvoi.com</a>, with the name of your group and the sentence “We accept declaration v1”. FREQ only takes title, start, end, place and link, no descriptions and no names. Every meet is checked automatically and shows your group's name as the organiser. FREQ does not read private or cancelled dates.</p>
+
+    <h2 id="stop">Stop</h2>
+    <ul>
+      <li><b>Admins:</b> send /stop in the group or remove the bot. FREQ then deletes all meeting points and speed cameras from your group at once.</li>
+      <li><b>Members:</b> /optout in the group or in a private chat with the bot. FREQ then no longer evaluates your messages.</li>
+      <li><b>Calendar on your website:</b> an email to <a href="mailto:support@freqconvoi.com">support@freqconvoi.com</a>. FREQ takes it out and deletes your dates at once.</li>
+      <li><b>Questions:</b> <a href="mailto:support@freqconvoi.com">support@freqconvoi.com</a></li>
+    </ul>
+  </main>
+
+  <footer>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="support.html">Support</a>
+    <a href="groups.html">For groups</a>
+    <a href="delete-account.html">Delete account</a>
+    <a href="imprint.html">Imprint</a>
+    <div>© 2026 FREQ</div>
+  </footer>
+</div>
+</body>
+</html>

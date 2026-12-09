@@ -228,3 +228,38 @@ footer a:hover { color: var(--text); }
 main ul.quellen li { margin-bottom: 11px; }
 main ul.quellen .nenn { color: var(--neben); font-size: 0.9em; white-space: normal; }
 main .fuss-hinweis { color: var(--neben); font-size: 14px; margin-top: -6px; }
+
+/* Für Gruppen (10.12.2026): Wahl, vier Häkchen und ein Knopf zu Telegram (gruppen.js baut nur den t.me-Link, sendet nichts) */
+.gruppen-form {
+  margin: 20px 0 12px; padding: 16px 18px 14px; border-radius: 16px;
+  background: linear-gradient(180deg, rgba(39, 196, 232, 0.07), rgba(39, 196, 232, 0.015) 160px), var(--karte);
+  border: 1px solid rgba(39, 196, 232, 0.28);
+}
+.gruppen-form fieldset.wahl { border: 0; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.gruppen-form fieldset.wahl legend { padding: 0; margin: 0 0 10px; font-weight: 650; font-size: 16px; color: var(--text); }
+.gruppen-form fieldset.wahl label {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.04); color: var(--fliess); font-size: 15.5px; cursor: pointer;
+}
+.gruppen-form fieldset.wahl label:has(input:checked) { border-color: var(--akzent); background: rgba(39, 196, 232, 0.14); color: var(--text); }
+.gruppen-form label.haken {
+  display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 11px 0; margin: 0;
+  border-top: 1px solid var(--rand); color: var(--fliess); font-size: 16px; line-height: 1.5; cursor: pointer;
+}
+.gruppen-form fieldset.wahl + label.haken { margin-top: 10px; }
+.gruppen-form input[type="checkbox"], .gruppen-form input[type="radio"] { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--akzent); }
+.gruppen-form label.haken input { margin-top: 2px; }
+.gruppen-form button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 12px; padding: 0 24px;
+  border: 0; border-radius: 999px; background: var(--akzent); color: #031a20; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
+}
+.gruppen-form button:hover { filter: brightness(1.08); }
+.gruppen-form .status { min-height: 1.4em; margin: 10px 0 0; color: var(--akzent); font-size: 15px; }
+.gruppen-form .status:empty { display: none; }
+main .form-hinweis { color: var(--neben); font-size: 14.5px; }
+@media (max-width: 620px) {
+  .gruppen-form { padding: 14px 14px 12px; }
+  .gruppen-form button { width: 100%; }
+  html[lang="de"] table.daten.gruppen tr:not(:has(td:nth-child(3))) td:nth-child(2)::before { content: "Was FREQ zeigt"; }
+  html[lang="en"] table.daten.gruppen tr:not(:has(td:nth-child(3))) td:nth-child(2)::before { content: "What FREQ shows"; }
+}

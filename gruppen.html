@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Für Gruppen — FREQ</title>
+<meta name="description" content="So zeigt FREQ die Treffpunkte und Blitzer eurer Telegram-Gruppe: Bot einladen, zustimmen, jederzeit stoppen.">
+<meta name="referrer" content="no-referrer">
+<link rel="alternate" hreflang="de" href="https://freqconvoi.com/gruppen.html">
+<link rel="alternate" hreflang="en" href="https://freqconvoi.com/en/groups.html">
+<link rel="icon" href="bild/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="bild/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="bild/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="bild/apple-touch-icon.png">
+<link rel="stylesheet" href="stil.css">
+<script defer src="seite.js"></script>
+<script defer src="gruppen.js"></script>
+</head>
+<body>
+<div class="hülle">
+  <header class="kopf">
+    <a class="marke" href="index.html"><picture><source srcset="bild/freq-zeichen.svg" type="image/svg+xml"><img src="bild/freq-zeichen.png" alt="" width="30" height="30"></picture><img class="marke-wort" src="bild/freq-wortmarke-klein.svg" alt="FREQ" width="67" height="18"></a>
+    <nav class="sprachen"><a class="aktiv" href="gruppen.html">DE</a><a href="en/groups.html">EN</a></nav>
+  </header>
+
+  <main>
+    <h1>Gruppe mit FREQ verbinden</h1>
+    <p>Ihr postet in eurer Telegram-Gruppe Treffpunkte oder Blitzer? Dann kann FREQ sie in der App zeigen. Der FREQ-Bot liest neue Nachrichten eurer Gruppe und übernimmt nur Ort, Zeit und Art – keine Namen, keine Texte, keine Fotos. Ihr könnt jederzeit stoppen: Dann löscht FREQ sofort alles aus eurer Gruppe.</p>
+
+    <h2 id="so-geht-s">So geht's</h2>
+    <ol>
+      <li>Wählt unten, was FREQ zeigen darf, und setzt die vier Häkchen.</li>
+      <li>Tippt auf den Knopf. Telegram öffnet sich, ihr wählt eure Gruppe. Das geht nur als Admin.</li>
+      <li>FREQ schaut sich eure Gruppe kurz an. Danach schreibt der Bot in die Gruppe, dass es losgeht.</li>
+    </ol>
+    <form class="gruppen-form" id="group-form" novalidate data-bot="FREQConvoi_bot" data-version="1" data-lang="de"
+     data-need-choice="Bitte wählt, was FREQ zeigen darf." data-need-all="Bitte setzt alle vier Häkchen." data-opening="Telegram öffnet sich …" data-no-bot="Der FREQ-Bot wird gerade eingerichtet. Bitte schaut bald wieder vorbei.">
+      <fieldset class="wahl"><legend>Was darf FREQ zeigen?</legend>
+        <label><input type="radio" name="wahl" value="t"> <span>Treffpunkte</span></label>
+        <label><input type="radio" name="wahl" value="b"> <span>Blitzer und Polizei</span></label>
+        <label><input type="radio" name="wahl" value="tb"> <span>Beides</span></label>
+      </fieldset>
+      <label class="haken"><input id="gf-check-1" class="gf-check" type="checkbox" required> <span>Ich bin Admin dieser Gruppe.</span></label>
+      <label class="haken"><input id="gf-check-2" class="gf-check" type="checkbox" required> <span>Wir posten eigene Infos, nichts aus anderen Apps abgeschrieben.</span></label>
+      <label class="haken"><input id="gf-check-3" class="gf-check" type="checkbox" required> <span>FREQ darf unsere Treffpunkte bzw. Blitzer zeigen, Treffpunkte mit unserem Gruppennamen.</span></label>
+      <label class="haken"><input id="gf-check-4" class="gf-check" type="checkbox" required> <span>Bot entfernen oder /stopp heißt Schluss: FREQ löscht dann alles aus unserer Gruppe.</span></label>
+      <button type="submit">Bot in Telegram einladen</button>
+      <p class="status" id="gf-status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="form-hinweis">Der Knopf öffnet Telegram, dort wählt ihr eure Gruppe. Damit stimmt ihr der ganzen <a href="#erklaerung-v1">Erklärung v1</a> unten zu.</p>
+    <p>Es geht auch ohne diese Seite: Ladet den Bot in Telegram direkt in eure Gruppe ein. Er fragt dort nach, und ein Admin bestätigt mit einem Knopf. Lädt ein Mitglied ohne Admin-Rechte den Bot ein, geht er sofort wieder.</p>
+
+    <h2 id="was-freq-zeigt">Was FREQ zeigt</h2>
+    <table class="daten gruppen">
+      <tr><th>Was ihr postet</th><th>Was FREQ zeigt</th></tr>
+      <tr><td>Treffpunkt als Google-Maps-Link oder Koordinaten</td><td>den Treffpunkt mit eurem Gruppennamen, bis zu 4 Stunden oder bis „Schluss für heute“</td></tr>
+      <tr><td>Blitzer oder Polizei mit Ort (Standort-Pin, Maps-Link, Koordinaten)</td><td>eine Meldung „Gemeldet über Telegram“ in FREQ Premium, 1 bis 2 Stunden, nur in Ländern, in denen FREQ Blitzer zeigt</td></tr>
+    </table>
+    <p>Alkohol- und Drogenkontrollen zeigt FREQ nie. In Deutschland, Frankreich, der Schweiz, Liechtenstein und weiteren Ländern zeigt FREQ keine Blitzer aus Gruppen.</p>
+
+    <h2 id="erklaerung-v1">Erklärung v1</h2>
+    <p>Stand: 9. Dezember 2026. Diese Erklärung gibt ein Admin für seine Gruppe ab, mit dem Knopf auf dieser Seite oder mit dem Knopf des Bots in der Gruppe. FREQ speichert dazu die Version, den Zeitpunkt und den Weg (Website oder Knopf).</p>
+    <ol>
+      <li><b>Admin:</b> Ich bin Admin dieser Gruppe und darf für sie entscheiden.</li>
+      <li><b>Mitlesen:</b> Der FREQ-Bot darf neue Nachrichten unserer Gruppe lesen. FREQ übernimmt daraus nur Ort, Zeit und Art von Treffpunkten bzw. Blitzern und Polizei. Namen, Nachrichtentexte und Fotos übernimmt FREQ nicht.</li>
+      <li><b>Eigene Infos:</b> Was wir teilen, haben wir selbst gesehen, oder wir veranstalten es selbst. Wir schreiben nichts aus anderen Apps, Karten oder Listen ab, zum Beispiel aus Waze, Google Maps, Blitzer.de oder Radarbot.</li>
+      <li><b>Zeigen:</b> FREQ darf diese Angaben kostenlos in der App FREQ zeigen, auch in der bezahlten Version FREQ Premium, solange die Verbindung besteht. Treffpunkte zeigt FREQ mit unserem Gruppennamen, Blitzer als „Gemeldet über Telegram“.</li>
+      <li><b>Legal:</b> Unsere Treffen sind legal. Es sind keine Rennen, und wir rufen nicht zu Rasen oder anderen Verstößen auf.</li>
+      <li><b>Mitglieder:</b> Nach dem Start schreibt der Bot einen kurzen Hinweis für alle Mitglieder in die Gruppe. Wir lassen ihn sichtbar, am besten angeheftet. Wer nicht will, dass FREQ seine Nachrichten auswertet, schreibt /widerspruch.</li>
+      <li><b>Stopp:</b> Bot entfernen oder /stopp heißt Schluss. FREQ löscht dann sofort alles, was aus unserer Gruppe stammt. Was bis dahin gezeigt wurde, war erlaubt.</li>
+      <li><b>FREQ entscheidet frei:</b> FREQ darf eine Gruppe ohne Angabe von Gründen ablehnen oder die Verbindung beenden. Niemand hat einen Anspruch darauf, dass FREQ etwas zeigt.</li>
+    </ol>
+
+    <h2 id="was-freq-ueber-eure-gruppe-speichert">Was FREQ über eure Gruppe speichert</h2>
+    <ul>
+      <li>Nummer, Name und öffentlichen Link der Gruppe, die Mitgliederzahl, eure Wahl, Version und Zeitpunkt der Erklärung und den Stand der Verbindung.</li>
+      <li>Vom Admin, der zugestimmt hat, keinen Namen, nur einen Prüfwert seiner Telegram-Nummer. Damit kann FREQ später belegen, dass ein Admin zugestimmt hat.</li>
+      <li>Nach dem Ende bewahrt FREQ diesen Nachweis 3 Jahre auf und löscht ihn dann.</li>
+      <li>Alles Weitere zum Datenschutz steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</li>
+    </ul>
+
+    <h2 id="kalender-auf-eurer-website">Kalender auf eurer Website</h2>
+    <p>Habt ihr eure Termine in einem Kalender (iCal, zum Beispiel Google Kalender), als JSON-Liste oder als Termine für Google (schema.org) auf eurer Website? Dann kann FREQ sie dort alle 6 Stunden lesen. Schickt die Adresse an <a href="mailto:support@freqconvoi.com">support@freqconvoi.com</a>, mit dem Namen eurer Gruppe und dem Satz „Wir stimmen der Erklärung v1 zu“. FREQ übernimmt nur Titel, Beginn, Ende, Ort und Link, keine Beschreibungen und keine Namen. Jedes Treffen wird automatisch geprüft und zeigt euren Gruppennamen als Veranstalter. Private und abgesagte Termine liest FREQ nicht.</p>
+
+    <h2 id="stopp">Stopp</h2>
+    <ul>
+      <li><b>Admins:</b> In der Gruppe /stopp schreiben oder den Bot entfernen. FREQ löscht dann sofort alle Treffpunkte und Blitzer aus eurer Gruppe.</li>
+      <li><b>Mitglieder:</b> /widerspruch in der Gruppe oder im privaten Chat mit dem Bot. Dann wertet FREQ eure Nachrichten nicht mehr aus.</li>
+      <li><b>Kalender auf der Website:</b> eine Mail an <a href="mailto:support@freqconvoi.com">support@freqconvoi.com</a>. FREQ nimmt ihn heraus und löscht eure Termine sofort.</li>
+      <li><b>Fragen:</b> <a href="mailto:support@freqconvoi.com">support@freqconvoi.com</a></li>
+    </ul>
+  </main>
+
+  <footer>
+    <a href="datenschutz.html">Datenschutz</a>
+    <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+    <a href="support.html">Support</a>
+    <a href="gruppen.html">Für Gruppen</a>
+    <a href="konto-loeschen.html">Konto löschen</a>
+    <a href="impressum.html">Impressum</a>
+    <div>© 2026 FREQ</div>
+  </footer>
+</div>
+</body>
+</html>
