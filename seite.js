@@ -14,7 +14,7 @@
   }
   // „Das Wichtigste in Kürze“ / „In short“: die Liste direkt nach der Überschrift wird zur Karte
   for (const h of h2) {
-    if (!/Wichtigste in Kürze|short version|^In short|at a glance/i.test(h.textContent)) continue;
+    if (!/Wichtigste in Kürze|short version|^In short|at a glance|Summary$/i.test(h.textContent.trim())) continue;
     const l = h.nextElementSibling;
     if (l && l.tagName === 'UL') { h.classList.add('kurz'); l.classList.add('kurz'); }
   }

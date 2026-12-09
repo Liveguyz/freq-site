@@ -263,3 +263,21 @@ main .form-hinweis { color: var(--neben); font-size: 14.5px; }
   html[lang="de"] table.daten.gruppen tr:not(:has(td:nth-child(3))) td:nth-child(2)::before { content: "Was FREQ zeigt"; }
   html[lang="en"] table.daten.gruppen tr:not(:has(td:nth-child(3))) td:nth-child(2)::before { content: "What FREQ shows"; }
 }
+
+/* Volle Rechtstexte aus docs/legal (10.12.2026): Tabellen mit eigenen Spaltennamen (am Handy über jeder Zelle),
+   nummerierte Überschriften (das Inhaltsverzeichnis zählt dann nicht noch einmal), Hinweis-Kasten, Datenbank-Pfade */
+@media (max-width: 620px) {
+  html[lang] table.daten.tafel tr td[data-l]:not(:first-child)::before { content: attr(data-l); }
+}
+main.nummeriert .inhalt li a::before { content: none; }
+main .anker { display: block; position: relative; height: 0; overflow: hidden; }
+main blockquote {
+  margin: 0 0 16px; padding: 12px 16px; border-left: 3px solid var(--akzent); border-radius: 0 12px 12px 0;
+  background: var(--karte);
+}
+main blockquote p:last-child { margin-bottom: 0; }
+main code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em; color: var(--text);
+  background: rgba(255, 255, 255, 0.06); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere;
+}
+main.nummeriert h3 { font-family: var(--titel); font-weight: 700; font-size: 16px; line-height: 1.35; margin: 34px 0 10px; color: var(--text); }
