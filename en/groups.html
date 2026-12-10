@@ -54,9 +54,42 @@
     <table class="daten gruppen">
       <tr><th>What you post</th><th>What FREQ shows</th></tr>
       <tr><td>Meeting point as a Google Maps link or coordinates</td><td>the meeting point with your group name, up to 4 hours or until “that's it for today”</td></tr>
+      <tr><td>A meet with day, time and Maps link in the same post (“Sat 14 Dec 8pm” + link)</td><td>the meet on that day, with your group name, instead of “now”</td></tr>
+      <tr><td>A meet without a link: an admin writes day, time and place (“Sat 8pm at B&amp;Q Leeds”)</td><td>the meet on that day – only if FREQ finds the place unambiguously, otherwise nothing</td></tr>
+      <tr><td>An admin writes “Moved to 9pm”, “new meeting point: …” or “Saturday is cancelled”</td><td>the meet with the new time or place – or not at all any more</td></tr>
       <tr><td>Speed camera or police with a place (location pin, Maps link, coordinates)</td><td>a report “Reported via Telegram” in FREQ Premium, 1 to 2 hours, only in countries where FREQ shows speed cameras</td></tr>
     </table>
     <p>FREQ never shows alcohol or drug checks. In Germany, France, Switzerland, Liechtenstein and other countries FREQ shows no speed cameras from groups.</p>
+
+    <h2 id="announce-a-meet">Announce a meet</h2>
+    <p>Admins add a meet right in the group: <code>/meet Sat 8pm</code> followed by a Google Maps link, coordinates or the place. The bot confirms with date and map. <code>/meet</code> lists all, <code>/meet edit 1 9pm</code> changes one, <code>/meet delete 1</code> deletes one. Without a command FREQ also picks up a meet if day, time and a Maps link are in the same post. Without a day, FREQ shows the meeting point as before, from now for 4 hours.</p>
+    <p><b>Without a link</b> it works if an admin writes it and FREQ finds the place unambiguously: “Sat 8pm at B&amp;Q Leeds”. For this FREQ has to know where you are based: an admin sends <code>/region Leeds</code> once, or you have posted a meeting point with a Maps link before. If the place exists several times (“at Tesco”, “at McDonald's”), FREQ adds nothing – rather no meet than a wrong one. Two ways make it unambiguous: a Maps link, or <code>/meet Sat 8pm Tesco Leeds</code> – then the bot shows buttons to choose from and remembers your place for next time.</p>
+    <p><b>Changes and cancellations</b>: an admin simply writes a new post: “Moved to 9pm”, “new meeting point: …”, “Saturday is cancelled”. Safest as a reply to the announcement. If you have two meets open and FREQ can't tell which one is meant, it changes neither. If it only says “postponed” without a new time, FREQ takes the meet out until you announce it again.</p>
+    <p>A <b>cancelled meet</b> stays in FREQ as “Cancelled” until its end. Whoever is driving there right now gets a notification.</p>
+    <p><b>Who may do this?</b> FREQ accepts meets without a link, changes and cancellations only from admins – and from members an admin has trusted: reply to a message of the person with <code>/trust</code>. Any member can report speed cameras and police if your group chose that.</p>
+    <p>When the bot has understood a post, it puts a thumbs-up on it. If the place is unclear, it puts a thinking face on it – then a Maps link or <code>/meet</code> helps.</p>
+
+    <h2 id="commands">Commands</h2>
+    <p>You write all commands in your group. The bot answers there. FREQ never evaluates commands as a meeting point or speed camera.</p>
+    <table class="daten tafel">
+      <tr><th>Command</th><th>Who</th><th>What happens</th></tr>
+      <tr><td data-l="Command"><code>/status</code></td><td data-l="Who">everyone</td><td data-l="What happens">shows whether and with what the group is connected</td></tr>
+      <tr><td data-l="Command"><code>/commands</code> or <code>/help</code></td><td data-l="Who">everyone</td><td data-l="What happens">the commands in short and the link to this page</td></tr>
+      <tr><td data-l="Command"><code>/optout</code></td><td data-l="Who">everyone</td><td data-l="What happens">FREQ no longer evaluates your messages in any group (also works in a private chat with the bot)</td></tr>
+      <tr><td data-l="Command"><code>/meet Sat 8pm &lt;Maps link, coordinates or place&gt;</code></td><td data-l="Who">admins</td><td data-l="What happens">adds a meet with date; if several places are possible the bot asks with buttons</td></tr>
+      <tr><td data-l="Command"><code>/meet</code></td><td data-l="Who">admins</td><td data-l="What happens">lists all upcoming meets with buttons to delete</td></tr>
+      <tr><td data-l="Command"><code>/meet edit 1 9pm</code></td><td data-l="Who">admins</td><td data-l="What happens">changes meet 1 (time, day or place)</td></tr>
+      <tr><td data-l="Command"><code>/meet cancel 1</code></td><td data-l="Who">admins</td><td data-l="What happens">cancels meet 1: FREQ shows it as “Cancelled” until its end, and whoever is driving there right now gets a notice</td></tr>
+      <tr><td data-l="Command"><code>/meet delete 1</code></td><td data-l="Who">admins</td><td data-l="What happens">deletes meet 1 without a trace, for example after a typo (<code>/meet delete all</code> deletes all)</td></tr>
+      <tr><td data-l="Command"><code>/meet help</code></td><td data-l="Who">everyone</td><td data-l="What happens">examples for <code>/meet</code></td></tr>
+      <tr><td data-l="Command"><code>/region Leeds</code></td><td data-l="Who">admins</td><td data-l="What happens">tells FREQ where you are based (radius 30 km; <code>/region Leeds 50</code> for 50 km). FREQ only looks for places without a Maps link there</td></tr>
+      <tr><td data-l="Command"><code>/region</code></td><td data-l="Who">everyone</td><td data-l="What happens">shows your home area</td></tr>
+      <tr><td data-l="Command"><code>/region off</code></td><td data-l="Who">admins</td><td data-l="What happens">deletes the home area and the remembered meeting points</td></tr>
+      <tr><td data-l="Command"><code>/trust</code></td><td data-l="Who">admins</td><td data-l="What happens">as a reply to a message: this person may announce, change and cancel meets like an admin. <code>/trust list</code> shows all, <code>/trust remove</code> (as a reply) or <code>/trust remove 2</code> takes it back</td></tr>
+      <tr><td data-l="Command"><code>/alerts on</code></td><td data-l="Who">admins</td><td data-l="What happens">The bot posts in your group what FREQ drivers report near you: police checks and mobile speed traps. In Austria only, silent, 6 per hour at most, never at a running meeting point. It deletes expired reports again. The group needs a home area for this (<code>/region</code>). <code>/alerts off</code> ends it</td></tr>
+      <tr><td data-l="Command"><code>/stop</code></td><td data-l="Who">admins</td><td data-l="What happens">disconnects FREQ and deletes everything from your group at once</td></tr>
+    </table>
+    <p>For <code>/meet</code>, “admins” always includes whoever an admin has trusted with <code>/trust</code>. The German commands <code>/befehle</code>, <code>/hilfe</code>, <code>/widerspruch</code>, <code>/treffen</code>, <code>/vertraut</code>, <code>/warnungen</code> and <code>/stopp</code> work as well.</p>
 
     <h2 id="declaration-v1">Declaration v1</h2>
     <p>As of 9 December 2026. An admin makes this declaration for the group, with the button on this page or with the bot's button in the group. FREQ stores the version, the time and the way (website or button).</p>
@@ -75,6 +108,9 @@
     <ul>
       <li>Number, name and public link of the group, the number of members, your choice, version and time of the declaration and the state of the connection.</li>
       <li>About the admin who agreed: no name, only a check value of their Telegram number. With it FREQ can later prove that an admin agreed.</li>
+      <li>Your home area (<code>/region</code>) and at most 20 points where you have met before – without text and without names. With them FREQ finds “at Tesco” correctly. <code>/region off</code> or <code>/stop</code> deletes them.</li>
+      <li>About members an admin has trusted with <code>/trust</code>: only the Telegram number, no name. <code>/trust remove</code> or <code>/stop</code> deletes it.</li>
+      <li>With <code>/alerts on</code>: the numbers of the messages the bot has written into your group – only to delete them again.</li>
       <li>After the end FREQ keeps this proof for 3 years and then deletes it.</li>
       <li>Everything else is in the <a href="privacy.html#4-29-speed-cameras-and-police-from-telegram-groups-information-under-art-14-gdpr">privacy policy</a>, section 4.29.</li>
     </ul>

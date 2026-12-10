@@ -54,9 +54,42 @@
     <table class="daten gruppen">
       <tr><th>Was ihr postet</th><th>Was FREQ zeigt</th></tr>
       <tr><td>Treffpunkt als Google-Maps-Link oder Koordinaten</td><td>den Treffpunkt mit eurem Gruppennamen, bis zu 4 Stunden oder bis „Schluss für heute“</td></tr>
+      <tr><td>Treffen mit Tag, Uhrzeit und Maps-Link im selben Post („Sa 14.12. 20 Uhr“ + Link)</td><td>das Treffen an diesem Tag, mit eurem Gruppennamen, statt „jetzt“</td></tr>
+      <tr><td>Treffen ohne Link: ein Admin schreibt Tag, Uhrzeit und Ort („Sa 20 Uhr beim OBI Leonding“)</td><td>das Treffen an diesem Tag – nur wenn FREQ den Ort eindeutig findet, sonst nichts</td></tr>
+      <tr><td>Ein Admin schreibt „Verschoben auf 21 Uhr“, „neuer Treffpunkt: …“ oder „Samstag fällt aus“</td><td>das Treffen mit neuer Zeit oder neuem Ort – oder gar nicht mehr</td></tr>
       <tr><td>Blitzer oder Polizei mit Ort (Standort-Pin, Maps-Link, Koordinaten)</td><td>eine Meldung „Gemeldet über Telegram“ in FREQ Premium, 1 bis 2 Stunden, nur in Ländern, in denen FREQ Blitzer zeigt</td></tr>
     </table>
     <p>Alkohol- und Drogenkontrollen zeigt FREQ nie. In Deutschland, Frankreich, der Schweiz, Liechtenstein und weiteren Ländern zeigt FREQ keine Blitzer aus Gruppen.</p>
+
+    <h2 id="treffen-ankuendigen">Treffen ankündigen</h2>
+    <p>Admins tragen ein Treffen direkt in der Gruppe ein: <code>/treffen Sa 20:00</code> und dahinter einen Google-Maps-Link, Koordinaten oder den Ort (z. B. <code>/treffen morgen 19:30 Parkplatz Merkur Linz</code>). Der Bot bestätigt mit Datum und Karte. <code>/treffen</code> zeigt alle eingetragenen Treffen, <code>/treffen ändern 1 21:00</code> ändert eines, <code>/treffen weg 1</code> löscht eines. Auch ohne Befehl erkennt FREQ ein Treffen, wenn im selben Post Tag, Uhrzeit und ein Maps-Link stehen. Fehlt der Tag, zeigt FREQ den Treffpunkt wie bisher ab sofort für 4 Stunden.</p>
+    <p><b>Ohne Link</b> geht es, wenn ein Admin schreibt und FREQ den Ort eindeutig findet: „Sa 20 Uhr beim OBI Leonding“. Dafür muss FREQ wissen, wo ihr zu Hause seid: Ein Admin schreibt einmal <code>/region Linz</code>, oder ihr habt schon einmal einen Treffpunkt mit Maps-Link gepostet. Gibt es den Ort mehrmals („beim Merkur“, „beim McDonald’s“), trägt FREQ nichts ein – lieber kein Treffen als ein falsches. Zwei Wege machen es eindeutig: ein Maps-Link, oder <code>/treffen Sa 20:00 Merkur Linz</code> – dann zeigt der Bot Knöpfe zur Auswahl und merkt sich euren Ort für das nächste Mal.</p>
+    <p><b>Änderungen und Absagen</b> schreibt ein Admin einfach als neuen Post: „Verschoben auf 21 Uhr“, „neuer Treffpunkt: …“, „Samstag fällt aus“. Am sichersten als Antwort auf die Ankündigung. Habt ihr zwei Treffen offen und FREQ weiß nicht, welches gemeint ist, ändert es keins. Heißt es nur „verschoben“ ohne neue Zeit, nimmt FREQ das Treffen heraus, bis ihr es neu ankündigt.</p>
+    <p>Ein <b>abgesagtes Treffen</b> bleibt in FREQ bis zu seinem Ende als „Abgesagt“ stehen. Wer gerade hinfährt, bekommt eine Mitteilung.</p>
+    <p><b>Wer darf das?</b> Treffen ohne Link, Änderungen und Absagen nimmt FREQ nur von Admins an – und von Mitgliedern, die ein Admin freigeschaltet hat: Antwortet auf eine Nachricht der Person mit <code>/vertraut</code>. Blitzer und Polizei kann jedes Mitglied melden, wenn eure Gruppe das gewählt hat.</p>
+    <p>Hat der Bot einen Post verstanden, setzt er einen Daumen daran. Ist der Ort unklar, setzt er ein nachdenkliches Gesicht – dann hilft ein Maps-Link oder <code>/treffen</code>.</p>
+
+    <h2 id="befehle">Befehle</h2>
+    <p>Alle Befehle schreibt ihr in eure Gruppe. Der Bot antwortet dort. Befehle wertet FREQ nie als Treffpunkt oder Blitzer aus.</p>
+    <table class="daten tafel">
+      <tr><th>Befehl</th><th>Wer</th><th>Was passiert</th></tr>
+      <tr><td data-l="Befehl"><code>/status</code></td><td data-l="Wer">alle</td><td data-l="Was passiert">zeigt, ob und womit die Gruppe verbunden ist</td></tr>
+      <tr><td data-l="Befehl"><code>/befehle</code> oder <code>/hilfe</code></td><td data-l="Wer">alle</td><td data-l="Was passiert">die Befehle in Kurzform und der Link hierher</td></tr>
+      <tr><td data-l="Befehl"><code>/widerspruch</code></td><td data-l="Wer">alle</td><td data-l="Was passiert">FREQ wertet deine Nachrichten in keiner Gruppe mehr aus (geht auch im privaten Chat mit dem Bot)</td></tr>
+      <tr><td data-l="Befehl"><code>/treffen Sa 20:00 &lt;Maps-Link, Koordinaten oder Ort&gt;</code></td><td data-l="Wer">Admins</td><td data-l="Was passiert">trägt ein Treffen mit Datum ein; bei mehreren möglichen Orten fragt der Bot mit Knöpfen</td></tr>
+      <tr><td data-l="Befehl"><code>/treffen</code></td><td data-l="Wer">Admins</td><td data-l="Was passiert">zeigt alle kommenden Treffen mit Knöpfen zum Löschen</td></tr>
+      <tr><td data-l="Befehl"><code>/treffen ändern 1 21:00</code></td><td data-l="Wer">Admins</td><td data-l="Was passiert">ändert Treffen 1 (Zeit, Tag oder Ort)</td></tr>
+      <tr><td data-l="Befehl"><code>/treffen absagen 1</code></td><td data-l="Wer">Admins</td><td data-l="Was passiert">sagt Treffen 1 ab: In FREQ steht es bis zu seinem Ende als „Abgesagt“, und wer gerade hinfährt, bekommt Bescheid</td></tr>
+      <tr><td data-l="Befehl"><code>/treffen weg 1</code></td><td data-l="Wer">Admins</td><td data-l="Was passiert">löscht Treffen 1 spurlos, etwa nach einem Tippfehler (<code>/treffen weg alle</code> löscht alle)</td></tr>
+      <tr><td data-l="Befehl"><code>/treffen hilfe</code></td><td data-l="Wer">alle</td><td data-l="Was passiert">Beispiele für <code>/treffen</code></td></tr>
+      <tr><td data-l="Befehl"><code>/region Linz</code></td><td data-l="Wer">Admins</td><td data-l="Was passiert">sagt FREQ, wo ihr zu Hause seid (Umkreis 30 km; <code>/region Linz 50</code> für 50 km). Nur dort sucht FREQ Orte ohne Maps-Link</td></tr>
+      <tr><td data-l="Befehl"><code>/region</code></td><td data-l="Wer">alle</td><td data-l="Was passiert">zeigt eure Heimat</td></tr>
+      <tr><td data-l="Befehl"><code>/region aus</code></td><td data-l="Wer">Admins</td><td data-l="Was passiert">löscht die Heimat und die gemerkten Treffpunkte</td></tr>
+      <tr><td data-l="Befehl"><code>/vertraut</code></td><td data-l="Wer">Admins</td><td data-l="Was passiert">als Antwort auf eine Nachricht: Diese Person darf Treffen ankündigen, ändern und absagen wie ein Admin. <code>/vertraut liste</code> zeigt alle, <code>/vertraut weg</code> (als Antwort) oder <code>/vertraut weg 2</code> nimmt es zurück</td></tr>
+      <tr><td data-l="Befehl"><code>/warnungen an</code></td><td data-l="Wer">Admins</td><td data-l="Was passiert">Der Bot postet in eure Gruppe, was FREQ-Fahrer in eurer Nähe melden: Polizeikontrollen und mobile Blitzer. Nur in Österreich, ohne Ton, höchstens 6 je Stunde, nie an einem laufenden Treffpunkt. Abgelaufene Meldungen löscht er wieder. Dafür braucht die Gruppe eine Heimat (<code>/region</code>). <code>/warnungen aus</code> beendet es</td></tr>
+      <tr><td data-l="Befehl"><code>/stopp</code></td><td data-l="Wer">Admins</td><td data-l="Was passiert">trennt FREQ und löscht sofort alles aus eurer Gruppe</td></tr>
+    </table>
+    <p>„Admins“ heißt bei <code>/treffen</code> immer auch: wen ein Admin mit <code>/vertraut</code> freigeschaltet hat. Englisch gehen <code>/commands</code>, <code>/help</code>, <code>/optout</code>, <code>/meet</code>, <code>/trust</code>, <code>/alerts</code> und <code>/stop</code>.</p>
 
     <h2 id="erklaerung-v1">Erklärung v1</h2>
     <p>Stand: 9. Dezember 2026. Diese Erklärung gibt ein Admin für seine Gruppe ab, mit dem Knopf auf dieser Seite oder mit dem Knopf des Bots in der Gruppe. FREQ speichert dazu die Version, den Zeitpunkt und den Weg (Website oder Knopf).</p>
@@ -75,6 +108,9 @@
     <ul>
       <li>Nummer, Name und öffentlichen Link der Gruppe, die Mitgliederzahl, eure Wahl, Version und Zeitpunkt der Erklärung und den Stand der Verbindung.</li>
       <li>Vom Admin, der zugestimmt hat, keinen Namen, nur einen Prüfwert seiner Telegram-Nummer. Damit kann FREQ später belegen, dass ein Admin zugestimmt hat.</li>
+      <li>Eure Heimat (<code>/region</code>) und höchstens 20 Punkte, an denen ihr euch schon getroffen habt – ohne Text und ohne Namen. Damit findet FREQ „beim Merkur“ richtig. <code>/region aus</code> oder <code>/stopp</code> löscht sie.</li>
+      <li>Von Mitgliedern, die ein Admin mit <code>/vertraut</code> freigeschaltet hat: nur die Telegram-Nummer, keinen Namen. <code>/vertraut weg</code> oder <code>/stopp</code> löscht sie.</li>
+      <li>Mit <code>/warnungen an</code>: die Nummern der Nachrichten, die der Bot in eure Gruppe geschrieben hat – nur, um sie wieder zu löschen.</li>
       <li>Nach dem Ende bewahrt FREQ diesen Nachweis 3 Jahre auf und löscht ihn dann.</li>
       <li>Alles Weitere steht in der <a href="datenschutz.html#4-29-blitzer-und-polizei-aus-telegram-gruppen-information-nach-art-14-dsgvo">Datenschutzerklärung</a>, Abschnitt 4.29.</li>
     </ul>
