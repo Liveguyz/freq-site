@@ -213,6 +213,12 @@ main { position: relative; z-index: 1; }
 .kapitel.finale .aktion { justify-content: center; }
 @media (min-width: 721px) { .kapitel.finale .aktion { flex-wrap: nowrap; } }
 .finale-logo-rahmen { width: min(52vmin, 360px); margin: 0 auto 20px; }
+/* Rahmen: läuft die Szene, setzen erst Lichtpunkte das Zeichen zusammen (welt/quelle/rahmen.js), dann blendet das echte Logo
+   darüber ein – main.js setzt --licht (0 … 1). Ohne Szene gibt es --licht nicht: Logo und Wortmarke stehen einfach da. */
+.finale-logo-rahmen { opacity: var(--licht, 1); }
+/* … und der Text darunter kommt erst, wenn die Punkte oben angekommen sind (--schrift am Abschnitt, 0 … 1; ohne Szene 1) */
+.kapitel.finale .text > h2, .kapitel.finale .text > p, .kapitel.finale .text > .aktion { opacity: var(--schrift, 1); }
+.kapitel.finale.schrift-aus .platz a, .kapitel.finale.schrift-aus .platz button { pointer-events: none !important; }
 .finale-logo { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; }
 /* Wortmarke unter dem Zeichen: eigenes Bild (bild/freq-wortmarke.svg), nicht maskiert – steht schon, während der Komet zeichnet.
    Rückt um 5,7 % der Breite unter das Zeichen (dessen Bild hat unten Luft); in sehr kleinen Fenstern bleibt nur das Zeichen. */
@@ -580,6 +586,16 @@ html:not(.mit-js) .ue-inhalt { overflow: visible; }
 @media (max-width: 720px) { .funktionen { padding: 64px calc(12px + env(safe-area-inset-right)) 40px calc(12px + env(safe-area-inset-left)); } .fk-kopf { margin-bottom: 18px; padding: 0 4px; } }
 
 /* ── Drucken und Leseansicht: die Texte als gewöhnliches Dokument, je Abschnitt sein Bild ── */
+/* Rahmen (09.12.2026): am breiten Schirm steht der Auftakt links, zweizeilig – rechts daneben steht der Tacho-Bogen als Tor frei
+   über der Straße (welt/quelle/rahmen.js). Am Handy und in schmalen Fenstern bleibt er, wie er war (Text unten, das Tor darüber). */
+@media screen and (min-width: 961px) and (min-aspect-ratio: 5/4) {
+  .kapitel.auftakt .platz, html.buehne .kapitel.auftakt .platz { justify-content: start; align-content: center; padding-left: calc(max(24px, 5.5vw) + env(safe-area-inset-left)); }
+  .kapitel.auftakt .text, html.buehne .kapitel.auftakt .text { text-align: left; max-width: calc(46vw + 80px); }
+  .kapitel.auftakt h1 { font-size: clamp(34px, 3.8vw, 60px); }
+  html[lang="en"] .kapitel.auftakt h1 { max-width: 9.5em; }   /* „Drive together.“ / „Talk together.“: je Satz eine Zeile (sonst bräche die Zeile nach „Talk“) */
+  .kapitel.auftakt .text p { max-width: 30em; }
+  .kapitel.auftakt .aktion { justify-content: start; }
+}
 @media print {
   :root { color-scheme: light; }
   html, body { background: #fff; color: #111; }
