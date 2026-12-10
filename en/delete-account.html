@@ -21,62 +21,72 @@
 
   <main>
     <h1>Delete your FREQ account and data</h1>
-    <p class="stand">Last updated: 19 November 2026 · applies to the app <b>FREQ</b> (Android and iOS) by <b>Luka Veselinovic</b>, Vienna (see <a href="imprint.html">Imprint</a>).</p>
+    <p class="stand">Last updated: 10 December 2026 · applies to the app <b>FREQ</b> (Android and iOS) by <b>Luka Veselinovic</b>, Vienna (see <a href="imprint.html">Imprint</a>).</p>
 
     <p>You can delete your FREQ account with the data that belongs to it at any time – directly in the app, or by e-mail, even if FREQ is no longer on your phone.</p>
-
-    <h2>In the app</h2>
+    <span id="in-the-app" class="anker" aria-hidden="true"></span>
+    <h2 id="option-1-in-the-app">Option 1: In the app</h2>
     <ol>
-      <li>Open FREQ and tap <b>your profile picture</b> at the top of the map. The menu opens.</li>
-      <li>Tap <b>Settings</b> (or your name at the very top of the menu).</li>
-      <li>In Settings, tap <b>your name and e-mail address</b> at the very top. <b>Account</b> opens.</li>
-      <li>At the very bottom, tap <b>"Delete account"</b> and confirm with <b>"Delete"</b>.</li>
-      <li>If your last sign-in was a while ago, FREQ asks you to sign in with Google once more. Without that sign-in nothing is deleted.</li>
+    <li>Open FREQ and tap the <strong>gear</strong> at the top left of the map. <strong>Settings</strong> opens.</li>
+    <li>At the very top, tap the row with <strong>your name and e-mail address</strong>. <strong>Account</strong> opens.</li>
+    <li>At the very bottom, tap <strong>&quot;Delete account&quot;</strong> and confirm with <strong>&quot;Delete&quot;</strong>.</li>
+    <li>If your last sign-in was a while ago, FREQ asks you to sign in once more. Without that sign-in nothing is deleted.</li>
     </ol>
-    <p>The deletion happens right away: first your data on our servers and your account, then all FREQ data on this phone. Your phone needs an internet connection for this – without one, FREQ deletes nothing. At the end the app shows "Account deleted".</p>
-    <p class="hinweisbox"><b>FREQ Premium:</b> A running subscription does not end automatically when you delete your account. Please cancel it first – in the app under Settings › FREQ Premium › "Manage or cancel subscription".</p>
-
-    <h2>By e-mail – also without the app</h2>
-    <p>Write to <a href="mailto:support@freqconvoi.com"><b>support@freqconvoi.com</b></a> with the subject <b>"Delete account"</b>, ideally from the e-mail address of your FREQ account – that is the address of the Google account you sign in to FREQ with.</p>
+    <p>The deletion happens right away: first your data on our servers and your account, then the FREQ data on this phone. Your phone needs an internet connection for this – without one, FREQ deletes nothing. At the end the app shows &quot;Account deleted&quot;. The steps are the same on iPhone and Android.</p>
+    <p class="hinweisbox"><strong>FREQ Premium:</strong> A running subscription does not end automatically when you delete your account. Please cancel it first – in the app under Settings › FREQ Premium › &quot;Manage or cancel subscription&quot; (while stopped). If a subscription is running, FREQ reminds you of this when you delete.</p>
+    <span id="option-2-without-the-app" class="anker" aria-hidden="true"></span>
+    <span id="by-e-mail-also-without-the-app" class="anker" aria-hidden="true"></span>
+    <h2 id="option-2-by-e-mail-also-without-the-app">Option 2: By e-mail – also without the app</h2>
+    <p>Write to <a href="mailto:support@freqconvoi.com">support@freqconvoi.com</a> with the subject &quot;Delete account&quot;, ideally from the e-mail address of your FREQ account – that is the address of the Google account you sign in to FREQ with.</p>
     <p class="hinweisbox"><a href="mailto:support@freqconvoi.com?subject=Delete%20account&amp;body=Please%20delete%20my%20FREQ%20account%20and%20all%20data%20that%20belongs%20to%20it.%0A%0AE-mail%20address%20of%20my%20FREQ%20account%3A%20%0ARadio%20name%20in%20FREQ%20%28optional%29%3A%20%0A"><b>Prepare the "Delete account" e-mail</b></a> – only opens your e-mail program; this page sends and stores nothing.</p>
     <p>If the e-mail comes from a different address, we check back with the account's address for safety, so that nobody can have someone else's account deleted. We delete within one month and confirm the deletion to you by e-mail.</p>
-
-    <h2>What is deleted</h2>
+    <span id="what-is-deleted" class="anker" aria-hidden="true"></span>
+    <h2 id="what-we-delete">What we delete</h2>
     <p>On our servers (Firebase database and our service at Cloudflare):</p>
     <ul>
-      <li>your account at Firebase Authentication – name, e-mail address and profile picture of your Google account, and your identifier,</li>
-      <li>your online status, your friends list – including your entry in your friends' lists – and the names you gave your friends,</li>
-      <li>your block list and your inbox with requests and invitations,</li>
-      <li>your speed-camera and hazard reports with the answers to them, also those sent from other devices,</li>
-      <li>your reports about others, other people's reports about you, and any suspension or mute of your account,</li>
-      <li>your data for notifications (push), your map view, the thanks for confirmed speed cameras and reports and your entries for "friends nearby",</li>
-      <li>your planned rides (in other people's rides, your place and your answer) and your "going" entries for community meets,</li>
-      <li>your agreement to the terms of use, your age confirmation and your Premium or tester status.</li>
+    <li>your account at Firebase Authentication – name, e-mail address and profile picture of your Google account, and your user ID,</li>
+    <li>your online status,</li>
+    <li>your friendships, on both sides (including your entry in your friends' lists), and the names you gave your friends,</li>
+    <li>your block list and your inbox with requests and invitations,</li>
+    <li>your data for push notifications (push tokens and sending markers),</li>
+    <li>your speed camera reports and &quot;Still there?&quot; answers, also those from other devices,</li>
+    <li>your hazard reports with the answers to them, also those from other devices,</li>
+    <li>the thanks for confirmed reports and the times of your last reports,</li>
+    <li>your entries in convoys, in pairing codes and in the nearby search, your entry in &quot;Friends nearby&quot; and your counted convoy drives – if you are in a convoy, FREQ leaves it first,</li>
+    <li>your drives (your own ones completely, in other people's drives your place and your answer) and your marks at meets (&quot;going&quot;, &quot;Not a car meet?&quot;),</li>
+    <li>reports you have made about others,</li>
+    <li>reports by others about you and a mute or suspension of your account, with the details about them in our database,</li>
+    <li>your confirmation that you are at least 16 years old, and your agreement to the Terms of Use,</li>
+    <li>your saved map view, your free country for offline maps and your driving days,</li>
+    <li>if you collected rewards: your consent, points, level and daily counters and what your friends see of them,</li>
+    <li>your Premium status (you cancel the subscription with the store yourself, see above),</li>
+    <li>if you are a tester: your tester entry and your thank-you code for testers; your tester access ends with it,</li>
+    <li>your test data of the test version (only for invited testers; it is stored at Cloudflare R2 in the EU), including the file with your e-mail address.</li>
     </ul>
-    <p>If you are in a convoy, FREQ leaves it first.</p>
-    <p><b>On your phone:</b> once the account is deleted, FREQ deletes all FREQ data on the phone you delete from – for example favourites, home and work, recent destinations, learned routes and your friends' pictures – and resets all settings to factory defaults. Offline maps contain no data about you and stay until you uninstall FREQ. On other phones where you were signed in, simply uninstall FREQ.</p>
-
-    <h2>What remains and for how long</h2>
+    <p><strong>On your phone:</strong> once the account is deleted, FREQ deletes your account's FREQ data on the phone you delete from – for example favourites, home and work, recent destinations, learned routes and your friends' pictures – and resets all settings to factory defaults. Places of other FREQ accounts that were signed in on this phone stay. Offline maps contain no data about you and stay until you uninstall FREQ. On other phones where you were signed in, simply uninstall FREQ.</p>
+    <h2 id="what-remains-and-for-how-long">What remains and for how long</h2>
     <ul>
-      <li><b>Requests and invitations you just sent to others:</b> they expire there by themselves; our server deletes them after about a day.</li>
-      <li><b>Other people's sending records:</b> if someone sent you a notification, your identifier is in their sending record; our server deletes it after about 25 hours.</li>
-      <li><b>Other people's block lists:</b> if someone blocked you, your identifier stays in their list until they unblock you. It then no longer belongs to any account.</li>
-      <li><b>Crash reports</b> (only if you had agreed): they are not linked to your account; Firebase Crashlytics deletes them after 90 days.</li>
-      <li><b>Server logs:</b> 3 days at Cloudflare, a few weeks at Firebase Authentication (according to Google), at most 7 days on our servers at Hetzner.</li>
-      <li><b>Frequent camera spots:</b> place, day and heading of expired speed-camera reports are kept for 365 days – without an identifier and without an account, so with no link to you.</li>
-      <li><b>E-mails about reports:</b> we receive e-mails about reports. Deleting your account does not delete them.</li>
-      <li><b>Copies with others:</b> we cannot delete what friends saved on their phones (your name, for example).</li>
-      <li><b>Test data</b> (only for invited testers of the test version): it is stored at Cloudflare R2 in the EU. If you delete your account, we delete it right away as well, including the file with your e-mail address; otherwise it is deleted automatically 60 days after upload. Your tester access ends with your account.</li>
+    <li><strong>Backups at Google:</strong> up to 180 days, then deleted.</li>
+    <li><strong>Requests and invitations you just sent to others:</strong> they expire there by themselves; our server deletes them after about a day at the latest.</li>
+    <li><strong>Other people's sending markers:</strong> if someone sent you a push notification, your user ID is in their sending marker; our server deletes it after about 25 hours.</li>
+    <li><strong>Other people's block lists:</strong> if someone blocked you, your user ID stays in their list until they unblock you. It then no longer belongs to any account.</li>
+    <li><strong>Older speed camera reports</strong> that FREQ can no longer link to you (for example from an app version before 2 October 2026): deleted after they expire after 8 hours.</li>
+    <li><strong>Your answers to other people's hazard reports:</strong> they disappear with those reports, at the latest about 14 hours after the report.</li>
+    <li><strong>Frequent camera spots:</strong> place, day and direction of travel of expired speed camera reports are kept for 365 days – without an identifier and without an account, so with no link to you.</li>
+    <li><strong>Crash reports</strong> (only if you had agreed): they are not linked to your account; Firebase Crashlytics deletes them after 90 days.</li>
+    <li><strong>Server logs:</strong> 3 days at Cloudflare, a few weeks at Firebase Authentication (according to Google), at most 14 days on our servers at Hetzner.</li>
+    <li><strong>E-mails about reports:</strong> for every report the operator receives a short note e-mail with its type and time, without name, user ID or location. Deleting your account does not delete these e-mails; the details of the report are in our database and go with your account.</li>
+    <li><strong>Copies with others:</strong> we cannot delete what friends saved on their phones (for example your name and the picture they chose for you).</li>
     </ul>
-
-    <h2>Deleting only some data</h2>
+    <p>The complete list is in <a href="privacy.html#13-deleting-your-account">section 13 of the Privacy Policy</a>.</p>
+    <h2 id="deleting-only-some-data">Deleting only some data</h2>
     <p>You want to keep your account and delete only certain data? You can:</p>
     <ul>
-      <li><b>Learned routes:</b> Settings › Privacy &amp; legal › "Delete learned routes".</li>
-      <li><b>Friends and blocks:</b> you can remove friends and unblock people in the app at any time.</li>
-      <li><b>Crash reports:</b> Settings › Privacy &amp; legal › switch off "Send crash reports" – then no more are sent.</li>
-      <li><b>Test data of the test version:</b> send us an e-mail or a message – we delete all your test data right away, even before the 60 days are up.</li>
-      <li><b>Anything else:</b> write to <a href="mailto:support@freqconvoi.com">support@freqconvoi.com</a> and tell us what should be deleted.</li>
+    <li><strong>Learned routes:</strong> Settings › Privacy &amp; legal › &quot;Delete learned routes&quot;.</li>
+    <li><strong>Friends and blocks:</strong> you remove a friend in the menu for that person under &quot;More&quot; › &quot;Remove friend&quot;; you lift a block under Settings › Privacy &amp; legal › &quot;Blocked people&quot; with &quot;Unblock&quot;.</li>
+    <li><strong>Crash reports:</strong> Settings › Privacy &amp; legal › switch off &quot;Send crash reports&quot; – then no more are sent.</li>
+    <li><strong>Test data of the test version:</strong> send us an e-mail or a message – we delete all your test data right away. Otherwise it deletes itself 60 days after upload.</li>
+    <li><strong>Anything else:</strong> write to <a href="mailto:support@freqconvoi.com">support@freqconvoi.com</a> and tell us what should be deleted.</li>
     </ul>
     <p>More in the <a href="privacy.html">Privacy Policy</a>.</p>
   </main>
