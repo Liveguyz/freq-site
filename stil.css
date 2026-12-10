@@ -138,6 +138,8 @@ main p, main li, main td { color: var(--fliess); }
 main p, main li { font-size: 16.5px; line-height: 1.68; text-wrap: pretty; }
 /* Silbentrennung nur am schmalen Handy und nur bei langen Wörtern („Geschwindigkeitsbegrenzung“ riss sonst Löcher in den Satz) */
 @media (max-width: 620px) { main p, main li, main td { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 12 5 5; } }
+/* E-Mail-Adressen nie silbentrennen: „sup-port@…“ sähe aus wie ein Teil der Adresse; wird es eng, bricht sie ohne Strich um. */
+a[href^="mailto:"] { -webkit-hyphens: none; hyphens: none; overflow-wrap: anywhere; }
 main b, main strong, main th { color: var(--text); }
 main p { margin: 0 0 14px; }
 main ul, main ol { padding-left: 22px; margin: 0 0 16px; }
