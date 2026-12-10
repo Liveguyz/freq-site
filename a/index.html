@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Einladung zur Ausfahrt – FREQ</title>
+<meta name="description" content="Du wurdest zu einer Ausfahrt mit FREQ eingeladen.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="referrer" content="no-referrer">
+<!-- Vorschau in WhatsApp, Telegram, Instagram: fest, ohne Fakten. Die stehen hinter dem # und gehen nie an einen Server. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FREQ">
+<meta property="og:title" content="Einladung zur Ausfahrt">
+<meta property="og:description" content="Tippen, um die Ausfahrt in FREQ zu öffnen.">
+<meta property="og:url" content="https://freqconvoi.com/a/">
+<meta property="og:image" content="https://freqconvoi.com/bild/apple-touch-icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../bild/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="../bild/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../bild/favicon.svg" type="image/svg+xml">
+<!-- Seite der Ausfahrt-Links (10.12.2026). Quelle: web/a/ im FREQ-Repo (dort getestet:
+     src/services/ausfahrt/__tests__/ausfahrtWebLink.test.ts), veröffentlicht als a/ in freq-site.
+     Bilder liegen in freq-site unter ../bild/. Eigenständig gestaltet (ohne stil.css), wie c/.
+     Was hier steht, kommt aus dem Link (ausfahrt.js); nichts wird gespeichert oder gesendet. -->
+<style>
+  :root { color-scheme: dark; --grund: #000; --flaeche: #111114; --linie: #2a2a2e; --text: #f5f5f7; --leise: #a1a1a6; --cyan: #2cb8e3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--grund); color: var(--text);
+         font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         display: grid; place-items: center; padding: 24px 16px; }
+  main { max-width: 440px; width: 100%; text-align: center; }
+  .zeichen { width: 64px; height: 64px; }
+  .vorzeile { color: var(--cyan); font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin: 16px 0 4px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 16px; overflow-wrap: anywhere; }
+  .fakten { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 16px; padding: 4px 16px; margin: 0 0 20px; text-align: left; }
+  .fakt { padding: 12px 0; }
+  .fakt + .fakt { border-top: 1px solid var(--linie); }
+  .fakt-name { display: block; color: var(--leise); font-size: 13px; }
+  .fakt-wert { overflow-wrap: anywhere; }
+  p { color: var(--leise); margin: 0 0 16px; }
+  .knopf { display: block; margin: 0 0 12px; padding: 14px 24px; border-radius: 999px; font-weight: 600; text-decoration: none; }
+  .knopf.haupt { background: var(--cyan); color: #00131b; margin-bottom: 24px; }
+  .knopf.zweit { border: 1px solid var(--linie); color: var(--text); }
+  .knopf:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .ohne { margin: 8px 0 12px; color: var(--text); font-weight: 600; }
+  .klein { font-size: 13px; }
+  a.leise { color: var(--leise); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main id="inhalt">
+<img class="zeichen" src="../bild/freq-zeichen.svg" alt="FREQ" width="64" height="64">
+<p class="vorzeile" id="ausfahrt-vorzeile" data-de="Einladung zur Ausfahrt" data-en="Ride invitation">Einladung zur Ausfahrt</p>
+<h1 id="ausfahrt-titel" data-de="Ausfahrt mit FREQ" data-en="A ride with FREQ">Ausfahrt mit FREQ</h1>
+<div class="fakten" id="ausfahrt-fakten" hidden>
+  <div class="fakt" id="ausfahrt-wann-zeile" hidden><span class="fakt-name" data-de="Abfahrt" data-en="Departure">Abfahrt</span><span class="fakt-wert" id="ausfahrt-wann"></span></div>
+  <div class="fakt" id="ausfahrt-ort" hidden><span class="fakt-name" data-de="Treffpunkt" data-en="Meeting point">Treffpunkt</span><span class="fakt-wert" id="ausfahrt-ort-wert"></span></div>
+</div>
+<a id="knopf-oeffnen" class="knopf haupt" href="../index.html" data-de="In FREQ öffnen" data-en="Open in FREQ">In FREQ öffnen</a>
+<p id="ausfahrt-vorbei" hidden data-de="Diese Ausfahrt ist schon vorbei." data-en="This ride is already over.">Diese Ausfahrt ist schon vorbei.</p>
+<p id="ausfahrt-kaputt" hidden data-de="Dieser Link ist unvollständig. Lass ihn dir noch einmal schicken." data-en="This link is incomplete. Ask for it to be sent again.">Dieser Link ist unvollständig. Lass ihn dir noch einmal schicken.</p>
+<p id="ausfahrt-handy" hidden data-de="Öffne den Link auf deinem Handy." data-en="Open the link on your phone.">Öffne den Link auf deinem Handy.</p>
+<p class="ohne" data-de="Noch kein FREQ?" data-en="No FREQ yet?">Noch kein FREQ?</p>
+<a id="knopf-play" class="knopf zweit" href="../index.html" hidden data-de="Bei Google Play laden" data-en="Get it on Google Play">Bei Google Play laden</a>
+<a id="knopf-appstore" class="knopf zweit" href="../index.html" hidden data-de="Im App Store laden" data-en="Download on the App Store">Im App Store laden</a>
+<a id="knopf-melden" class="knopf zweit" href="../index.html" hidden data-de="Benachrichtige mich" data-en="Notify me">Benachrichtige mich</a>
+<p class="klein" data-de="Nach dem Installieren den Link noch einmal antippen." data-en="After installing, tap the link again.">Nach dem Installieren den Link noch einmal antippen.</p>
+<p class="klein" data-de="Keine Wettfahrt – es gelten die Verkehrsregeln." data-en="Not a race – traffic rules apply.">Keine Wettfahrt – es gelten die Verkehrsregeln.</p>
+<p class="klein"><a class="leise" href="../index.html" data-href-en="../en/index.html" data-de="Mehr über FREQ" data-en="More about FREQ">Mehr über FREQ</a> · <a class="leise" href="../impressum.html" data-href-en="../en/imprint.html" data-de="Impressum" data-en="Imprint">Impressum</a> · <a class="leise" href="../datenschutz.html" data-href-en="../en/privacy.html" data-de="Datenschutz" data-en="Privacy">Datenschutz</a></p>
+</main>
+<script src="ausfahrt.js" defer></script>
+</body>
+</html>
