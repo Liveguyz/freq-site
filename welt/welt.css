@@ -593,7 +593,7 @@ html:not(.mit-js) .ue-inhalt { overflow: visible; }
   .kapitel.auftakt .text, html.buehne .kapitel.auftakt .text { text-align: left; max-width: calc(46vw + 80px); }
   .kapitel.auftakt h1 { font-size: clamp(34px, 3.8vw, 60px); }
   html[lang="en"] .kapitel.auftakt h1 { max-width: 9.5em; }   /* „Drive together.“ / „Talk together.“: je Satz eine Zeile (sonst bräche die Zeile nach „Talk“) */
-  .kapitel.auftakt .text p { max-width: 30em; }
+  .kapitel.auftakt .text p { max-width: 30em; text-wrap: balance; }   /* bricht der Satz um (Safari, schmale Fenster), dann in zwei gleich lange Zeilen – nie ein Wort allein */
   .kapitel.auftakt .aktion { justify-content: start; }
 }
 @media print {
