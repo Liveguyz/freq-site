@@ -104,3 +104,6 @@ html[data-modus="offen"] .nur-offen { display: inline; }
 html[data-modus="offen"] .nur-gruppe { display: none; }
 /* Bis tester.js läuft, nur den ersten Schritt zeigen (kein Aufblitzen aller Schritte); fällt nach 2,5 s von selbst weg */
 html.js-frueh:not(.js) .stufe ~ .stufe { display: none; }
+
+/* Der WhatsApp-Hinweis betrifft nur die alte Android-APK – am iPhone ausblenden. */
+html[data-geraet="ios"] .nicht-ios { display: none; }
