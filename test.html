@@ -2,7 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0d0f">
 <title>FREQ testen — FREQ</title>
 <meta name="description" content="Die Test-Version von FREQ aus dem Play Store holen – mit Android Auto. Ein Knopf, den Rest zeigt die Seite.">
 <meta name="robots" content="noindex">
@@ -10,6 +12,7 @@
 <link rel="icon" href="bild/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="bild/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="bild/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="schrift/saira-expanded-bold.woff2" crossorigin>
 <link rel="stylesheet" href="stil.css">
 <script defer src="seite.js"></script>
 <link rel="stylesheet" href="tester.css">
@@ -25,40 +28,41 @@
 
   <main class="tester">
     <h1>FREQ testen</h1>
-    <p class="unter">Die Test-Version aus dem Play Store – auch für Android&nbsp;Auto.</p>
+    <p class="unter">Die Test-Version aus dem Play&nbsp;Store&nbsp;– auch für Android&nbsp;Auto.</p>
 
     <section class="tester-buehne" id="ablauf" aria-live="polite">
       <ol class="leiste" aria-hidden="true">
         <li data-fuer="gruppe">Gruppe</li>
-        <li data-fuer="play">Tester</li>
+        <li data-fuer="play">Google Play</li>
         <li data-fuer="install">Installieren</li>
       </ol>
 
       <div class="stufe" data-stufe="gruppe">
-        <h2 tabindex="-1">Los geht’s</h2>
-        <p>Tippe bei Google auf <b>„Gruppe beitreten“</b> – mit dem Konto aus deinem Play Store. Dann einfach zurück, der Rest geht von selbst.</p>
+        <h2 tabindex="-1">Zuerst in die Test-Gruppe</h2>
+        <p>Tippe bei Google auf <b>„Gruppe beitreten“</b>&nbsp;– mit dem Konto aus deinem Play Store. Dann komm hierher zurück, die Seite macht von selbst weiter.</p>
         <a class="gross" data-aktion="gruppe" href="https://groups.google.com/g/freq-internal-testers" target="_blank" rel="noopener">Tester werden</a>
+        <p class="klein">Öffnet Google Groups in einem neuen Tab.</p>
       </div>
 
       <div class="stufe" data-stufe="play">
-        <h2 tabindex="-1"><span class="nur-gruppe">Weiter zu Google Play</span><span class="nur-offen">Los geht’s</span></h2>
-        <p>Bei Google Play auf <b>„Tester werden“</b> tippen, dann auf <b>„Bei Google Play herunterladen“</b>.</p>
+        <h2 tabindex="-1"><span class="nur-gruppe">Weiter zu Google Play</span><span class="nur-offen">Tester bei Google Play werden</span></h2>
+        <p>Tippe dort auf <b>„Tester werden“</b>, danach auf <b>„Bei Google Play herunterladen“</b>.</p>
         <a class="gross" data-aktion="play" href="https://play.google.com/apps/testing/com.freq.convoi"><span class="nur-gruppe">Zu Google Play</span><span class="nur-offen">Tester werden</span></a>
-        <p class="auto" hidden><span>Geht gleich weiter … <span class="zahl">3</span></span><button type="button" class="stopp">Stopp</button></p>
+        <p class="auto" hidden><span>Google Play öffnet sich in <span class="zahl">3</span>&nbsp;s</span><button type="button" class="stopp zweit">Stopp</button></p>
         <p class="klein nur-gruppe"><a data-aktion="gruppe" href="https://groups.google.com/g/freq-internal-testers" target="_blank" rel="noopener">Noch nicht in der Gruppe? Hier beitreten</a></p>
       </div>
 
       <div class="stufe" data-stufe="install">
-        <h2 tabindex="-1">Jetzt installieren</h2>
-        <p>Steht da „nicht verfügbar“? Ein paar Minuten warten, dann nochmal tippen.</p>
+        <h2 tabindex="-1">FREQ installieren</h2>
+        <p>Steht dort „nicht verfügbar“? Warte ein paar Minuten und tippe noch einmal.</p>
         <a class="gross" data-aktion="install" href="https://play.google.com/store/apps/details?id=com.freq.convoi">Jetzt installieren</a>
-        <p class="klein"><a data-aktion="play" href="https://play.google.com/apps/testing/com.freq.convoi">Testseite nochmal öffnen</a> · <button type="button" class="vonvorn">Von vorn</button></p>
+        <p class="klein wege"><a data-aktion="play" href="https://play.google.com/apps/testing/com.freq.convoi">Testseite nochmal öffnen</a><button type="button" class="vonvorn">Von vorn</button></p>
       </div>
     </section>
 
     <section class="tester-buehne nur-ios" id="nur-ios" hidden>
       <h2>Fürs iPhone kommt FREQ bald</h2>
-      <p>Die Test-Version gibt es gerade nur für Android. Hast du auch ein Android-Handy? Öffne diese Seite dort.</p>
+      <p>Die Test-Version gibt es derzeit nur für Android. Hast du auch ein Android-Handy? Dann öffne dort diese Adresse:</p>
       <p class="adresse">freqconvoi.com/test.html</p>
     </section>
 
@@ -66,14 +70,25 @@
       <img src="bild/qr-test-de.svg" alt="QR-Code zu freqconvoi.com/test.html" width="180" height="180">
       <div>
         <h2>Mit dem Android-Handy scannen</h2>
-        <p>FREQ läuft auf dem Handy. Kamera drauf halten – die Seite öffnet sich dort und führt dich durch.</p>
-        <button type="button" class="trotzdem">Lieber hier am Computer</button>
+        <p>FREQ läuft am Handy. Richte die Kamera auf den Code&nbsp;– die Seite öffnet sich dort und führt dich durch.</p>
+        <button type="button" class="trotzdem zweit">Hier am Computer weitermachen</button>
       </div>
     </section>
 
-    <p class="hinweisbox"><b>FREQ schon über WhatsApp?</b> Diese App zuerst löschen, sonst klappt die Installation nicht. Dein Konto bleibt.</p>
-    <p class="leise"><b>Technikdaten:</b> Die Test-Version schickt Daten zur Fehlersuche, z.&nbsp;B. Abstürze, Akku und Wärme, die gefahrene Strecke und Suchbegriffe. Das ist die Bedingung für den Test; beim ersten Start siehst du genau, was gesendet wird, und stimmst zu. Mitgehört wird nichts. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
-    <p class="leise"><b>Hilfe:</b> <a href="mailto:support@freqconvoi.com">support@freqconvoi.com</a> – am besten mit Uhrzeit und Ort.</p>
+    <section class="wissen">
+      <div>
+        <h3>FREQ schon über WhatsApp bekommen?</h3>
+        <p>Lösche diese App zuerst, sonst klappt die Installation nicht. Dein Konto bleibt.</p>
+      </div>
+      <div>
+        <h3>Technikdaten</h3>
+        <p>Die Test-Version schickt Daten zur Fehlersuche, z.&nbsp;B. Abstürze, Akku und Wärme, die gefahrene Strecke und Suchbegriffe. Das ist die Bedingung für den Test; beim ersten Start siehst du genau, was gesendet wird, und stimmst zu. Mitgehört wird nichts. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+      </div>
+      <div>
+        <h3>Hilfe</h3>
+        <p><a href="mailto:support@freqconvoi.com">support@freqconvoi.com</a>&nbsp;– am besten mit Uhrzeit und Ort.</p>
+      </div>
+    </section>
   </main>
 
   <footer>

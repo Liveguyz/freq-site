@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0d0f">
 <title>Test FREQ — FREQ</title>
 <meta name="description" content="Get the FREQ test version from the Play Store – with Android Auto. One button, the page guides you.">
 <meta name="robots" content="noindex">
@@ -10,6 +12,7 @@
 <link rel="icon" href="../bild/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../bild/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../bild/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="../schrift/saira-expanded-bold.woff2" crossorigin>
 <link rel="stylesheet" href="../stil.css">
 <script defer src="../seite.js"></script>
 <link rel="stylesheet" href="../tester.css">
@@ -25,40 +28,41 @@
 
   <main class="tester">
     <h1>Test FREQ</h1>
-    <p class="unter">The test version from the Play Store – Android&nbsp;Auto included.</p>
+    <p class="unter">The test version from the Play&nbsp;Store&nbsp;– Android&nbsp;Auto included.</p>
 
     <section class="tester-buehne" id="ablauf" aria-live="polite">
       <ol class="leiste" aria-hidden="true">
         <li data-fuer="gruppe">Group</li>
-        <li data-fuer="play">Tester</li>
+        <li data-fuer="play">Google Play</li>
         <li data-fuer="install">Install</li>
       </ol>
 
       <div class="stufe" data-stufe="gruppe">
-        <h2 tabindex="-1">Let’s go</h2>
-        <p>At Google, tap <b>“Join group”</b> – with the account you use in the Play Store. Then just come back, the rest happens by itself.</p>
+        <h2 tabindex="-1">First, join the test group</h2>
+        <p>At Google, tap <b>“Join group”</b>&nbsp;– with the account you use in the Play Store. Then come back here; the page continues by itself.</p>
         <a class="gross" data-aktion="gruppe" href="https://groups.google.com/g/freq-internal-testers" target="_blank" rel="noopener">Become a tester</a>
+        <p class="klein">Opens Google Groups in a new tab.</p>
       </div>
 
       <div class="stufe" data-stufe="play">
-        <h2 tabindex="-1"><span class="nur-gruppe">On to Google Play</span><span class="nur-offen">Let’s go</span></h2>
-        <p>At Google Play, tap <b>“Become a tester”</b>, then <b>“Download it on Google Play”</b>.</p>
+        <h2 tabindex="-1"><span class="nur-gruppe">On to Google Play</span><span class="nur-offen">Become a tester on Google Play</span></h2>
+        <p>There, tap <b>“Become a tester”</b>, then <b>“Download it on Google Play”</b>.</p>
         <a class="gross" data-aktion="play" href="https://play.google.com/apps/testing/com.freq.convoi"><span class="nur-gruppe">To Google Play</span><span class="nur-offen">Become a tester</span></a>
-        <p class="auto" hidden><span>Continuing in a moment … <span class="zahl">3</span></span><button type="button" class="stopp">Stop</button></p>
+        <p class="auto" hidden><span>Google Play opens in <span class="zahl">3</span>&nbsp;s</span><button type="button" class="stopp zweit">Stop</button></p>
         <p class="klein nur-gruppe"><a data-aktion="gruppe" href="https://groups.google.com/g/freq-internal-testers" target="_blank" rel="noopener">Not in the group yet? Join here</a></p>
       </div>
 
       <div class="stufe" data-stufe="install">
-        <h2 tabindex="-1">Install now</h2>
-        <p>Says “not available”? Wait a few minutes, then tap again.</p>
+        <h2 tabindex="-1">Install FREQ</h2>
+        <p>Does it say “not available”? Wait a few minutes and tap again.</p>
         <a class="gross" data-aktion="install" href="https://play.google.com/store/apps/details?id=com.freq.convoi">Install now</a>
-        <p class="klein"><a data-aktion="play" href="https://play.google.com/apps/testing/com.freq.convoi">Open the test page again</a> · <button type="button" class="vonvorn">Start over</button></p>
+        <p class="klein wege"><a data-aktion="play" href="https://play.google.com/apps/testing/com.freq.convoi">Open the test page again</a><button type="button" class="vonvorn">Start over</button></p>
       </div>
     </section>
 
     <section class="tester-buehne nur-ios" id="nur-ios" hidden>
       <h2>FREQ for iPhone is coming soon</h2>
-      <p>The test version is Android only for now. Got an Android phone too? Open this page there.</p>
+      <p>The test version is Android only for now. Got an Android phone too? Open this address there:</p>
       <p class="adresse">freqconvoi.com/en/test.html</p>
     </section>
 
@@ -66,14 +70,25 @@
       <img src="../bild/qr-test-en.svg" alt="QR code for freqconvoi.com/en/test.html" width="180" height="180">
       <div>
         <h2>Scan with your Android phone</h2>
-        <p>FREQ runs on your phone. Point the camera here – the page opens there and guides you through.</p>
-        <button type="button" class="trotzdem">Continue on this computer</button>
+        <p>FREQ runs on your phone. Point the camera at the code&nbsp;– the page opens there and guides you through.</p>
+        <button type="button" class="trotzdem zweit">Continue on this computer</button>
       </div>
     </section>
 
-    <p class="hinweisbox"><b>Got FREQ through WhatsApp?</b> Uninstall that app first, otherwise the install won’t work. Your account stays.</p>
-    <p class="leise"><b>Technical data:</b> The test version sends data for finding bugs, e.g. crashes, battery and heat, the route you drove and search terms. That is the condition for taking part; on first start you see exactly what is sent, and you agree. Nothing is listened to. More in the <a href="privacy.html">privacy policy</a>.</p>
-    <p class="leise"><b>Help:</b> <a href="mailto:support@freqconvoi.com">support@freqconvoi.com</a> – ideally with the time and place.</p>
+    <section class="wissen">
+      <div>
+        <h3>Got FREQ through WhatsApp?</h3>
+        <p>Uninstall that app first, otherwise the install won’t work. Your account stays.</p>
+      </div>
+      <div>
+        <h3>Technical data</h3>
+        <p>The test version sends data for finding bugs, e.g. crashes, battery and heat, the route you drove and search terms. That is the condition for taking part; on first start you see exactly what is sent, and you agree. Nothing is listened to. More in the <a href="privacy.html">privacy policy</a>.</p>
+      </div>
+      <div>
+        <h3>Help</h3>
+        <p><a href="mailto:support@freqconvoi.com">support@freqconvoi.com</a>&nbsp;– ideally with the time and place.</p>
+      </div>
+    </section>
   </main>
 
   <footer>
