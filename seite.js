@@ -1,5 +1,5 @@
-// seite.js — Unterseiten (Rechtstexte, Support): Inhaltsverzeichnis aus den Überschriften, „Das Wichtigste in Kürze“
-// als Karte, Knopf zurück zum Inhalt. Ändert kein Wort der Seite; ohne JavaScript bleibt sie, wie sie ist. Kein Tracking, kein Speicher.
+// seite.js — Unterseiten (Rechtstexte, Support): Inhaltsverzeichnis aus den Überschriften (mit Marke am aktuellen Abschnitt),
+// „Das Wichtigste in Kürze“ als Fläche, Knopf zurück zum Inhalt. Ändert kein Wort der Seite; ohne JavaScript bleibt sie, wie sie ist. Kein Tracking, kein Speicher.
 (() => {
   const main = document.querySelector('main'); if (!main) return;
   const html = document.documentElement, en = html.lang === 'en';
@@ -40,12 +40,38 @@
   knopf.append(inhalt ? (en ? 'Contents' : 'Inhalt') : (en ? 'Top' : 'Nach oben'));
   knopf.addEventListener('click', () => { if (inhalt) { inhalt.open = true; inhalt.scrollIntoView({ block: 'start' }); } else window.scrollTo(0, 0); });
   document.body.append(knopf);
-  // Zustand aus zwei unsichtbaren Marken (IntersectionObserver statt Scroll-Ereignissen: nichts rechnet beim Scrollen mit)
-  const marke = (top, klasse) => {
+  // Zustand aus zwei unsichtbaren Streifen am Seitenanfang (IntersectionObserver statt Scroll-Ereignissen: nichts rechnet beim
+  // Scrollen mit). Ein Streifen reicht von oben bis zur Schwelle; ist er aus dem Bild, gilt der Zustand. Bis zum 13.12.2026
+  // war es ein 1-px-Punkt AN der Schwelle: ein Sprung aus dem Inhaltsverzeichnis weit nach unten übersprang ihn, ohne dass er
+  // je im Bild war – der Knopf „Inhalt“ fehlte dann genau dort, wo man ihn braucht.
+  const streifen = (hoehe, klasse) => {
     const m = document.createElement('div'); m.setAttribute('aria-hidden', 'true');
-    m.style.cssText = 'position:absolute;left:0;width:1px;height:1px;pointer-events:none;top:' + top;
+    m.style.cssText = 'position:absolute;left:0;top:0;width:1px;pointer-events:none;height:' + hoehe;
     document.body.append(m);
-    new IntersectionObserver(([e]) => html.classList.toggle(klasse, !e.isIntersecting && e.boundingClientRect.top < 0)).observe(m);
+    new IntersectionObserver(([e]) => html.classList.toggle(klasse, !e.isIntersecting)).observe(m);
   };
-  if (window.IntersectionObserver) { document.body.style.position = 'relative'; marke('24px', 'gerollt'); marke('200vh', 'weit'); }
+  if (window.IntersectionObserver) {
+    document.body.style.position = 'relative'; streifen('24px', 'gerollt');
+    // Der zweite Streifen nur auf langen Seiten: auf kurzen (Tester, Impressum) zöge er die Seite auf zwei Bildschirme in die
+    // Länge – unter dem Fuß ließe sich ins Leere scrollen.
+    if (document.documentElement.scrollHeight > window.innerHeight * 2.5) streifen('200vh', 'weit');
+  }
+  // Inhaltsverzeichnis: der Abschnitt, in dem man gerade liest, ist markiert (am großen Schirm steht es links neben dem Text)
+  if (inhalt && window.IntersectionObserver) {
+    const links = new Map(Array.from(inhalt.querySelectorAll('a')).map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
+    let aktuell = null;
+    const setze = () => {
+      const grenze = window.innerHeight * 0.3;
+      let da = h2[0];
+      for (const h of h2) { if (h.getBoundingClientRect().top <= grenze) da = h; else break; }
+      const a = da && window.scrollY > 40 ? links.get(da.id) : null;
+      if (a === aktuell) return;
+      if (aktuell) aktuell.removeAttribute('aria-current');
+      aktuell = a || null;
+      if (aktuell) { aktuell.setAttribute('aria-current', 'true'); if (inhalt.scrollHeight > inhalt.clientHeight && getComputedStyle(inhalt).position === 'sticky') aktuell.scrollIntoView({ block: 'nearest' }); }
+    };
+    // Kein Scroll-Ereignis: der Beobachter meldet sich nur, wenn eine Überschrift die Lesezone betritt oder verlässt
+    const b = new IntersectionObserver(setze, { rootMargin: '0px 0px -70% 0px', threshold: [0, 1] });
+    for (const h of h2) b.observe(h);
+  }
 })();

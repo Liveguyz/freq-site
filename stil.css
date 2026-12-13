@@ -1,285 +1,310 @@
-/* FREQ-Unterseiten — dunkles Chrome, ein Cyan, Systemschrift (wie die App).
-   Die Startseite bringt ihre Stile selbst mit (Scroll-Erzählung). */
+/* FREQ-Unterseiten: Rechtstexte, Support, Für Gruppen, Tester. Fassung 13.12.2026 (Luka: „professioneller, vor allem fürs Handy“).
+   Die Startseite bringt ihre Stile selbst mit (welt/welt.css).
+
+   Regeln, dieselben wie in der App:
+   – neutrales Dunkel, Flächen trennen sich durch Ton und Haarlinie; kein Leuchten, keine Verläufe, keine farbigen Schatten
+   – EIN Cyan, nur für Links und die Hauptaktion; Rot nur für Warnungen
+   – Titel in Saira Expanded Bold (Luka 24.11.2026, nur Website), Fließtext in der Systemschrift
+   – eine Knopf-Regel: Hauptknopf gefüllt, Zweitknopf Umriss; Tippflächen ab 44 px
+   – eine Lesespalte (680 px), am Handy 20 px Rand; am großen Schirm hängt das Inhaltsverzeichnis links daneben */
 :root {
   --bg: #0b0d0f;
-  --karte: #16181c;
+  --flaeche: #15181b;
+  --flaeche-2: #1c1f23;
   --rand: rgba(255, 255, 255, 0.10);
+  --rand-stark: rgba(255, 255, 255, 0.22);
   --text: #f2f3f5;
-  --neben: #9ba1a8;
+  --fliess: #c9cdd3;
+  --neben: #949ba3;
   --akzent: #27c4e8;
-  --akzent-tinte: #06252d;
+  --akzent-tinte: #04222a;
+  --rot: #ff5a45;
   --gruen: #30d158;
+  --karte: var(--flaeche);
+  --karte-2: var(--flaeche-2);
+  --kopf-h: 60px;
+  --spalte: 680px;
+  --seite: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --titel: "FREQ Titel", var(--system);
+  color-scheme: dark;
 }
-* { box-sizing: border-box; }
-/* Titelschrift nur auf der Website (Luka 24.11.2026; die App bleibt bei der Systemschrift): Saira Expanded Bold, SIL Open Font
-   License 1.1, selbst gehostet (kein Schrift-Dienst). Nur Überschriften; Fließtext bleibt Systemschrift. Siehe welt/welt.css. */
+/* Saira Expanded Bold, SIL Open Font License 1.1, selbst gehostet (kein Schrift-Dienst). */
 @font-face {
   font-family: "FREQ Titel"; font-style: normal; font-weight: 700; font-display: swap;
   src: url("schrift/saira-expanded-bold.woff2") format("woff2");
 }
-:root { --titel: "FREQ Titel", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.6;
-}
-.hülle { max-width: 760px; margin: 0 auto; padding: 0 20px 64px; }
-header.kopf {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 20px 0; gap: 12px;
-}
-.marke { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
-.marke img { width: 30px; height: auto; display: block; }
-/* Wortmarke „FREQ“ (Michroma als Pfade, klein-Fassung für unter 40 px Höhe; weiß, im Druck schwarz) */
-.marke img.marke-wort { width: auto; height: 18px; }
-nav.sprachen a { color: var(--neben); text-decoration: none; margin-left: 10px; font-size: 14px; }
-nav.sprachen a.aktiv { color: var(--akzent); }
-.held { padding: 48px 0 24px; }
-.held h1 { font-size: 40px; line-height: 1.15; margin: 0 0 12px; }
-.held p.unter { color: var(--neben); font-size: 19px; margin: 0 0 24px; }
-.hinweisbox {
-  background: var(--akzent-tinte); border: 1px solid var(--akzent);
-  border-radius: 12px; padding: 12px 16px; color: var(--text); font-size: 15px;
-}
-.karten { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 28px 0; }
-@media (min-width: 620px) { .karten { grid-template-columns: 1fr 1fr 1fr; } }
-.karte {
-  background: var(--karte); border: 1px solid var(--rand);
-  border-radius: 14px; padding: 18px;
-}
-.karte h3 { margin: 0 0 6px; font-size: 17px; }
-.karte p { margin: 0; color: var(--neben); font-size: 15px; }
-main h1 { font-size: 30px; margin: 32px 0 8px; }
-main h2 { font-size: 20px; margin: 28px 0 8px; }
-main p, main li { color: var(--text); font-size: 16px; }
-main .stand { color: var(--neben); font-size: 14px; }
-a { color: var(--akzent); }
-footer {
-  margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--rand);
-  color: var(--neben); font-size: 14px;
-}
-footer a { color: var(--neben); margin-right: 14px; }
-.platzhalter {
-  border: 1px dashed var(--rand); border-radius: 12px; padding: 14px 16px;
-  color: var(--neben); font-style: italic;
-}
-table.daten { width: 100%; border-collapse: collapse; font-size: 15px; }
-table.daten th, table.daten td {
-  text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rand);
-  vertical-align: top;
-}
-table.daten th { color: var(--neben); font-weight: 600; }
 
-/* ── Handy (07.11.2026): Tippflächen ab 44 px, nichts ragt seitlich hinaus, Notch/Home-Balken frei ── */
-.hülle { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
-header.kopf { padding-top: max(20px, env(safe-area-inset-top)); }
-.marke { min-height: 44px; }
-nav.sprachen { display: flex; }
-nav.sprachen a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin-left: 0; }
-footer { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; }
-footer a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; margin-right: 0; }
-main p, main li, main td, main th, main h1, main h2 { overflow-wrap: break-word; }
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth; scroll-padding-top: calc(var(--kopf-h) + 16px);
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--system); font-size: 17px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden; overflow-x: clip;
+}
+::selection { background: rgba(39, 196, 232, 0.32); }
+:focus-visible { outline: 2px solid var(--akzent); outline-offset: 3px; border-radius: 4px; }
+a { color: var(--akzent); }
+[hidden] { display: none !important; }
+
+.hülle {
+  max-width: calc(var(--spalte) + 2 * var(--seite)); margin: 0 auto;
+  padding: 0 var(--seite) calc(64px + env(safe-area-inset-bottom));   /* Luft unter dem Fuß: Safaris schwebende Leiste (iOS 26) liegt über dem Seitenende */
+}
+
+/* ── Kopf: bleibt stehen (Logo = Startseite, Sprache). Der Grund reicht über die ganze Bildbreite. ── */
+header.kopf {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: var(--kopf-h); padding-top: env(safe-area-inset-top);
+}
+header.kopf::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw;
+  background: rgba(11, 13, 15, 0.86);
+  -webkit-backdrop-filter: saturate(1.3) blur(16px); backdrop-filter: saturate(1.3) blur(16px);
+  border-bottom: 1px solid transparent; transition: border-color 0.2s;
+}
+html.gerollt header.kopf::before { border-bottom-color: var(--rand); }
+.marke { display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: var(--text); }
+.marke img { width: 30px; height: auto; display: block; }
+/* Wortmarke „FREQ“ (Michroma als Pfade; weiß, im Druck schwarz) */
+.marke img.marke-wort { width: auto; height: 17px; }
+nav.sprachen { display: flex; margin-right: -12px; }
+nav.sprachen a {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px;
+  color: var(--neben); text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.02em;
+}
+nav.sprachen a:hover, nav.sprachen a.aktiv { color: var(--text); }
+
+/* ── Text ── */
+main { padding-top: 28px; }
+main h1 {
+  font-family: var(--titel); font-weight: 700; font-size: clamp(26px, 6.6vw, 40px); line-height: 1.12; letter-spacing: -0.012em;
+  margin: 0 0 14px; text-wrap: balance;
+}
+main h2 {
+  font-family: var(--titel); font-weight: 700; font-size: clamp(18px, 4.4vw, 21px); line-height: 1.28; letter-spacing: 0;
+  margin: 44px 0 12px; padding-top: 28px; border-top: 1px solid var(--rand); text-wrap: balance;
+}
+main h3 { font-size: 17px; line-height: 1.4; font-weight: 650; margin: 28px 0 6px; color: var(--text); }
+main p, main li, main td { color: var(--fliess); }
+main p, main li { font-size: 16.5px; line-height: 1.65; text-wrap: pretty; }
+main p { margin: 0 0 14px; }
+main b, main strong, main th { color: var(--text); font-weight: 650; }
+main ul, main ol { padding-left: 22px; margin: 0 0 16px; }
+main li { margin: 0 0 9px; padding-left: 3px; }
+main li::marker { color: var(--neben); font-variant-numeric: tabular-nums; }
+main a { text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(39, 196, 232, 0.45); }
+main a:hover { text-decoration-color: currentColor; }
+main p, main li, main td, main th, main h1, main h2, main h3 { overflow-wrap: break-word; }
 main a { overflow-wrap: anywhere; }
-/* Datentabellen: auf schmalen Schirmen untereinander statt nebeneinander (sonst seitliches Scrollen) */
+/* Silbentrennung nur am schmalen Handy und nur bei langen Wörtern („Geschwindigkeitsbegrenzung“ riss sonst Löcher in den Satz) */
 @media (max-width: 620px) {
-  .held h1 { font-size: 32px; }
+  main p, main li, main td { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+  main h1, main h2 { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 14 6 6; }
+}
+/* E-Mail-Adressen nie silbentrennen: „sup-port@…“ sähe aus wie ein Teil der Adresse; wird es eng, bricht sie ohne Strich um. */
+a[href^="mailto:"] { -webkit-hyphens: none; hyphens: none; overflow-wrap: anywhere; }
+@media (min-width: 900px) { main p, main li { font-size: 17px; } }
+
+/* Stand-Zeile unter dem Titel: leiser Text, kein Kasten */
+main .stand { display: block; margin: -4px 0 22px; color: var(--neben); font-size: 14.5px; line-height: 1.5; }
+main .stand a { color: inherit; }
+main .stand b { color: var(--fliess); }
+
+/* Zitat-Kasten, Befehle und Datenbank-Pfade */
+main blockquote { margin: 0 0 16px; padding: 2px 0 2px 16px; border-left: 2px solid var(--rand-stark); }
+main blockquote p:last-child { margin-bottom: 0; }
+main code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86em; color: var(--text);
+  background: rgba(255, 255, 255, 0.07); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere;
+}
+main .anker { display: block; position: relative; height: 0; overflow: hidden; }
+main.nummeriert h3 { font-family: var(--titel); font-weight: 700; font-size: 16px; line-height: 1.35; margin: 34px 0 10px; }
+
+/* Hinweis: ruhige Fläche */
+.hinweisbox {
+  margin: 0 0 16px; padding: 14px 16px; border-radius: 12px; background: var(--flaeche);
+  color: var(--fliess); font-size: 15.5px; line-height: 1.55;
+}
+
+/* „Das Wichtigste in Kürze“ (seite.js setzt .kurz auf Überschrift und Liste): eine Fläche, Zeilen mit Haarlinie */
+main h2.kurz { border-top: 0; padding-top: 0; margin-top: 36px; }
+main ul.kurz { list-style: none; padding: 4px 18px; margin: 0 0 8px; background: var(--flaeche); border-radius: 14px; }
+main ul.kurz li { margin: 0; padding: 13px 0; border-top: 1px solid var(--rand); }
+main ul.kurz li:first-child { border-top: 0; }
+
+/* ── Inhaltsverzeichnis (seite.js baut es aus den Überschriften) ── */
+.inhalt { margin: 0 0 26px; border-top: 1px solid var(--rand); border-bottom: 1px solid var(--rand); }
+.inhalt summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
+  min-height: 52px; font-weight: 650; font-size: 16px; color: var(--text);
+}
+.inhalt summary::-webkit-details-marker { display: none; }
+.inhalt summary span { color: var(--neben); font-weight: 400; font-size: 14.5px; margin-right: auto; }
+.inhalt summary::after {
+  content: ""; width: 9px; height: 9px; margin-right: 4px; flex: none;
+  border-right: 2px solid var(--neben); border-bottom: 2px solid var(--neben);
+  transform: rotate(45deg) translate(-2px, -2px); transition: transform 0.2s;
+}
+.inhalt[open] summary::after { transform: rotate(225deg) translate(-2px, -2px); }
+.inhalt ol { list-style: none; margin: 0; padding: 0 0 10px; counter-reset: inhalt; }
+.inhalt li { counter-increment: inhalt; margin: 0; padding: 0; }
+.inhalt li a {
+  display: flex; gap: 12px; align-items: baseline; min-height: 44px; padding: 10px 0;
+  color: var(--fliess); text-decoration: none; font-size: 15.5px; line-height: 1.35; overflow-wrap: break-word;
+}
+.inhalt li a::before {
+  content: counter(inhalt); flex: none; min-width: 1.6em; color: var(--neben);
+  font-variant-numeric: tabular-nums; font-size: 13.5px;
+}
+main.nummeriert .inhalt li a::before { content: none; }
+.inhalt li a:hover { color: var(--text); }
+.inhalt li a[aria-current] { color: var(--text); }
+/* Folgt direkt ein Abschnitt, reicht die Linie des Verzeichnisses als Trennung */
+@media (max-width: 1259px) { main .inhalt + h2, main .inhalt + .anker + h2 { border-top: 0; padding-top: 0; margin-top: 30px; } }
+@media (min-width: 680px) and (max-width: 1259px) { .inhalt ol { column-count: 2; column-gap: 28px; } .inhalt li { break-inside: avoid; } }
+/* Großer Schirm: das Verzeichnis hängt links neben der Lesespalte und bleibt beim Lesen stehen */
+@media (min-width: 1260px) {
+  .inhalt {
+    float: left; width: 236px; margin: 6px 0 0 -284px; border: 0;
+    position: sticky; top: calc(var(--kopf-h) + 20px); max-height: calc(100vh - var(--kopf-h) - 40px); overflow-y: auto;
+    scrollbar-width: thin; scrollbar-color: var(--rand-stark) transparent;
+  }
+  .inhalt summary { min-height: 0; padding: 0 0 10px; font-size: 13.5px; font-weight: 600; color: var(--neben); cursor: default; pointer-events: none; }
+  .inhalt summary span, .inhalt summary::after { display: none; }
+  .inhalt:not([open]) summary { pointer-events: auto; cursor: pointer; }
+  .inhalt ol { padding: 0; border-left: 1px solid var(--rand); }
+  .inhalt li a { min-height: 0; padding: 6px 0 6px 14px; margin-left: -1px; border-left: 1px solid transparent; font-size: 14px; color: var(--neben); }
+  .inhalt li a::before { content: none; }
+  .inhalt li a[aria-current] { border-left-color: var(--akzent); color: var(--text); }
+}
+
+/* Zurück zum Inhalt: erscheint nach zwei Bildschirmen */
+.nach-oben {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 30;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 13px; border-radius: 999px;
+  background: var(--flaeche-2); border: 1px solid var(--rand-stark); color: var(--text);
+  font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer;
+  opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+}
+.nach-oben svg { width: 16px; height: 16px; color: var(--neben); }
+html.weit .nach-oben { opacity: 1; transform: none; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .nach-oben { transition: none; } }
+@media (min-width: 1260px) { body:has(.inhalt) .nach-oben { display: none; } }
+
+/* ── Tabellen ── */
+table.daten { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 15.5px; line-height: 1.55; }
+table.daten th, table.daten td { text-align: left; vertical-align: top; }
+/* Handy: jede Zeile untereinander, erste Zelle als Stichwort, die übrigen mit ihrem Spaltennamen darüber */
+@media (max-width: 620px) {
   table.daten, table.daten tbody, table.daten tr, table.daten td { display: block; width: 100%; }
   table.daten tr:first-child { display: none; }
-  table.daten tr { border: 1px solid var(--rand); border-radius: 12px; padding: 10px 14px; margin: 0 0 10px; background: var(--karte); }
-  table.daten td { padding: 4px 0; border: 0; }
-  table.daten td:first-child { font-weight: 600; }
-  table.daten td + td::before { display: block; color: var(--neben); font-size: 13px; font-weight: 600; }
+  table.daten tr { padding: 14px 0; border-top: 1px solid var(--rand); }
+  table.daten tr:last-child { border-bottom: 1px solid var(--rand); }
+  table.daten td { padding: 0; font-size: 16px; line-height: 1.6; }
+  table.daten td:first-child { color: var(--text); font-weight: 650; }
+  table.daten td + td { margin-top: 9px; }
+  table.daten td + td::before { display: block; margin-bottom: 1px; color: var(--neben); font-size: 13.5px; font-weight: 400; }
   html[lang="de"] table.daten tr:has(td:nth-child(3)) td:nth-child(2)::before { content: "Wozu"; }
   html[lang="de"] table.daten tr:has(td:nth-child(3)) td:nth-child(3)::before { content: "Wo"; }
   html[lang="de"] table.daten tr:not(:has(td:nth-child(3))) td:nth-child(2)::before { content: "Was genau"; }
   html[lang="en"] table.daten tr:has(td:nth-child(3)) td:nth-child(2)::before { content: "Purpose"; }
   html[lang="en"] table.daten tr:has(td:nth-child(3)) td:nth-child(3)::before { content: "Where"; }
   html[lang="en"] table.daten tr:not(:has(td:nth-child(3))) td:nth-child(2)::before { content: "What exactly"; }
-}
-
-/* ── Lesbarkeit (19.11.2026): nur Optik, kein Wort geändert ─────────────────────────────────────────────────
-   Die Datenschutzerklärung ist am Handy über 30 000 px lang. Darum: ein Kopf, der oben stehen bleibt; ein
-   Inhaltsverzeichnis (seite.js baut es aus den Überschriften); „Das Wichtigste in Kürze“ als Karte; ruhigere
-   Absätze (Fließtext eine Stufe leiser als Überschriften und Hervorhebungen), klare Abschnitte, Tabellen mit
-   fester Kopfzeile; ein Knopf zurück zum Inhalt. */
-:root { --fliess: #cfd3d9; --karte-2: #1b1e23; --kopf-h: 64px; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--kopf-h) + 14px); -webkit-text-size-adjust: 100%; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body {
-  background:
-    radial-gradient(900px 420px at 50% -160px, rgba(39, 196, 232, 0.10), transparent 70%),
-    var(--bg);
-  background-repeat: no-repeat;
-  -webkit-font-smoothing: antialiased;
-}
-::selection { background: rgba(39, 196, 232, 0.35); }
-:focus-visible { outline: 2px solid var(--akzent); outline-offset: 3px; border-radius: 6px; }
-
-/* Kopf bleibt stehen (Logo = Startseite, Sprache), über die ganze Breite mit Milchglas */
-header.kopf {
-  position: sticky; top: 0; z-index: 20;
-  margin: 0 calc(-1 * max(20px, env(safe-area-inset-right))) 0 calc(-1 * max(20px, env(safe-area-inset-left)));
-  padding: max(10px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 10px max(20px, env(safe-area-inset-left));
-  background: rgba(11, 13, 15, 0.78);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
-  border-bottom: 1px solid transparent; transition: border-color 0.2s;
-}
-html.gerollt header.kopf { border-bottom-color: var(--rand); }
-nav.sprachen { border: 1px solid var(--rand); border-radius: 999px; padding: 0 4px; background: rgba(255, 255, 255, 0.04); }
-nav.sprachen a { font-weight: 600; font-size: 13px; letter-spacing: 0.04em; }
-
-/* Überschriften und Fließtext */
-main h1 { font-family: var(--titel); font-weight: 700; font-size: clamp(25px, 5.2vw, 36px); line-height: 1.14; letter-spacing: -0.01em; margin: 36px 0 12px; text-wrap: balance; }
-main h2 { font-family: var(--titel); font-weight: 700; font-size: clamp(17px, 2.9vw, 20px); line-height: 1.28; letter-spacing: 0; margin: 52px 0 12px; padding-top: 26px; border-top: 1px solid var(--rand); text-wrap: balance; }
-main h3 { font-size: 17px; margin: 26px 0 6px; }
-main p, main li, main td { color: var(--fliess); }
-main p, main li { font-size: 16.5px; line-height: 1.68; text-wrap: pretty; }
-/* Silbentrennung nur am schmalen Handy und nur bei langen Wörtern („Geschwindigkeitsbegrenzung“ riss sonst Löcher in den Satz) */
-@media (max-width: 620px) { main p, main li, main td { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 12 5 5; } }
-/* E-Mail-Adressen nie silbentrennen: „sup-port@…“ sähe aus wie ein Teil der Adresse; wird es eng, bricht sie ohne Strich um. */
-a[href^="mailto:"] { -webkit-hyphens: none; hyphens: none; overflow-wrap: anywhere; }
-main b, main strong, main th { color: var(--text); }
-main p { margin: 0 0 14px; }
-main ul, main ol { padding-left: 22px; margin: 0 0 16px; }
-main li { margin: 0 0 9px; padding-left: 2px; }
-main li::marker { color: var(--akzent); }
-main a { text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(39, 196, 232, 0.5); }
-main a:hover { text-decoration-color: currentColor; }
-main .stand {
-  display: inline-block; margin: 0 0 8px; padding: 6px 12px; border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05); border: 1px solid var(--rand); color: var(--neben); font-size: 13.5px; line-height: 1.45;
-}
-main .stand a { color: inherit; }
-@media (min-width: 900px) { main p, main li { font-size: 17px; } }
-
-/* „Das Wichtigste in Kürze“ (seite.js setzt .kurz auf Überschrift und Liste): eine Karte mit Akzentkante */
-main h2.kurz { border-top: 0; padding-top: 0; margin-top: 40px; }
-main ul.kurz {
-  list-style: none; padding: 6px 18px; margin: 0 0 8px;
-  background: linear-gradient(180deg, rgba(39, 196, 232, 0.08), rgba(39, 196, 232, 0.02) 140px), var(--karte);
-  border: 1px solid rgba(39, 196, 232, 0.28); border-radius: 16px;
-}
-main ul.kurz li { margin: 0; padding: 13px 0 13px 22px; position: relative; border-top: 1px solid var(--rand); }
-main ul.kurz li:first-child { border-top: 0; }
-main ul.kurz li::before { content: ""; position: absolute; left: 2px; top: 1.42em; width: 8px; height: 8px; border-radius: 50%; background: var(--akzent); }
-
-/* Inhaltsverzeichnis (seite.js) */
-.inhalt { margin: 22px 0 6px; background: var(--karte); border: 1px solid var(--rand); border-radius: 16px; overflow: hidden; }
-.inhalt summary {
-  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  min-height: 52px; padding: 0 18px; font-weight: 650; font-size: 15.5px; color: var(--text);
-}
-.inhalt summary::-webkit-details-marker { display: none; }
-.inhalt summary span { color: var(--neben); font-weight: 500; font-size: 13.5px; }
-.inhalt summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--neben); border-bottom: 2px solid var(--neben); transform: rotate(45deg) translate(-2px, -2px); transition: transform 0.2s; flex: none; }
-.inhalt[open] summary::after { transform: rotate(225deg) translate(-2px, -2px); }
-.inhalt ol { list-style: none; margin: 0; padding: 4px 8px 10px; counter-reset: inhalt; display: grid; grid-template-columns: 1fr; }
-@media (min-width: 680px) { .inhalt ol { grid-template-columns: 1fr 1fr; column-gap: 8px; } }
-.inhalt li { counter-increment: inhalt; margin: 0; padding: 0; }
-.inhalt li a {
-  display: flex; gap: 10px; align-items: baseline; min-height: 44px; padding: 10px 10px; border-radius: 10px;
-  color: var(--fliess); text-decoration: none; font-size: 15px; line-height: 1.35; overflow-wrap: break-word;
-}
-.inhalt li a::before { content: counter(inhalt); flex: none; min-width: 1.5em; color: var(--akzent); font-variant-numeric: tabular-nums; font-weight: 650; font-size: 13px; }
-.inhalt li a:hover { background: rgba(255, 255, 255, 0.05); color: var(--text); }
-
-/* Zurück zum Inhalt: erscheint nach zwei Bildschirmen */
-.nach-oben {
-  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 30;
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 13px; border-radius: 999px;
-  background: rgba(22, 24, 28, 0.92); border: 1px solid rgba(255, 255, 255, 0.16); color: var(--text); font: inherit; font-size: 14px; font-weight: 600;
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45); cursor: pointer;
-  opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.2s, transform 0.2s;
-}
-.nach-oben svg { width: 16px; height: 16px; color: var(--akzent); }
-html.weit .nach-oben { opacity: 1; transform: none; pointer-events: auto; }
-@media (prefers-reduced-motion: reduce) { .nach-oben { transition: none; } }
-
-/* Tabellen am Desktop: feste Kopfzeile, erste Spalte als Stichwort, ruhige Zeilen */
-@media (min-width: 621px) {
-  table.daten { font-size: 15px; line-height: 1.55; border: 1px solid var(--rand); border-radius: 14px; border-collapse: separate; border-spacing: 0; background: var(--karte); }
-  table.daten th { position: sticky; top: var(--kopf-h); z-index: 5; background: var(--karte-2); font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; padding: 11px 14px; }
-  table.daten tr:first-child th:first-child { border-top-left-radius: 14px; } table.daten tr:first-child th:last-child { border-top-right-radius: 14px; }
-  table.daten td { padding: 13px 14px; }
-  table.daten td:first-child { color: var(--text); font-weight: 600; width: 27%; }
-  table.daten tr:last-child td { border-bottom: 0; }
-  table.daten tr:hover td { background: rgba(255, 255, 255, 0.025); }
-}
-@media (max-width: 620px) {
-  table.daten tr { border-radius: 14px; padding: 13px 15px; }
-  table.daten td { font-size: 15.5px; line-height: 1.6; }
-  table.daten td:first-child { color: var(--text); padding-bottom: 8px; }
-  table.daten td + td { border-top: 1px solid var(--rand); padding-top: 9px; margin-top: 2px; }
-  table.daten td + td::before { text-transform: uppercase; letter-spacing: 0.07em; font-size: 12px; color: var(--akzent); margin-bottom: 2px; }
-}
-
-.hinweisbox { border-radius: 14px; padding: 14px 16px; border-color: rgba(39, 196, 232, 0.5); line-height: 1.55; }
-.karte { border-radius: 16px; }
-footer { margin-top: 64px; padding-top: 18px; }
-footer a { text-decoration: none; }
-footer a:hover { color: var(--text); }
-@media print {
-  header.kopf { position: static; background: none; } .nach-oben, .inhalt { display: none; }
-  .marke img.marke-wort { filter: brightness(0); }
-  body { background: #fff; color: #000; } main p, main li, main td, main b, main th, main h1, main h2 { color: #000; }
-}
-
-/* Credits: Quellen der App (24.11.2026) – je Zeile Quelle und Lizenz als Links, etwas leiser als die Nennung selbst */
-main ul.quellen li { margin-bottom: 11px; }
-main ul.quellen .nenn { color: var(--neben); font-size: 0.9em; white-space: normal; }
-main .fuss-hinweis { color: var(--neben); font-size: 14px; margin-top: -6px; }
-
-/* Für Gruppen (10.12.2026): Wahl, vier Häkchen und ein Knopf zu Telegram (gruppen.js baut nur den t.me-Link, sendet nichts) */
-.gruppen-form {
-  margin: 20px 0 12px; padding: 16px 18px 14px; border-radius: 16px;
-  background: linear-gradient(180deg, rgba(39, 196, 232, 0.07), rgba(39, 196, 232, 0.015) 160px), var(--karte);
-  border: 1px solid rgba(39, 196, 232, 0.28);
-}
-.gruppen-form fieldset.wahl { border: 0; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.gruppen-form fieldset.wahl legend { padding: 0; margin: 0 0 10px; font-weight: 650; font-size: 16px; color: var(--text); }
-.gruppen-form fieldset.wahl label {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.04); color: var(--fliess); font-size: 15.5px; cursor: pointer;
-}
-.gruppen-form fieldset.wahl label:has(input:checked) { border-color: var(--akzent); background: rgba(39, 196, 232, 0.14); color: var(--text); }
-.gruppen-form label.haken {
-  display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 11px 0; margin: 0;
-  border-top: 1px solid var(--rand); color: var(--fliess); font-size: 16px; line-height: 1.5; cursor: pointer;
-}
-.gruppen-form fieldset.wahl + label.haken { margin-top: 10px; }
-.gruppen-form input[type="checkbox"], .gruppen-form input[type="radio"] { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--akzent); }
-.gruppen-form label.haken input { margin-top: 2px; }
-.gruppen-form button {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 12px; padding: 0 24px;
-  border: 0; border-radius: 999px; background: var(--akzent); color: #031a20; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
-}
-.gruppen-form button:hover { filter: brightness(1.08); }
-.gruppen-form .status { min-height: 1.4em; margin: 10px 0 0; color: var(--akzent); font-size: 15px; }
-.gruppen-form .status:empty { display: none; }
-main .form-hinweis { color: var(--neben); font-size: 14.5px; }
-@media (max-width: 620px) {
-  .gruppen-form { padding: 14px 14px 12px; }
-  .gruppen-form button { width: 100%; }
   html[lang="de"] table.daten.gruppen tr:not(:has(td:nth-child(3))) td:nth-child(2)::before { content: "Was FREQ zeigt"; }
   html[lang="en"] table.daten.gruppen tr:not(:has(td:nth-child(3))) td:nth-child(2)::before { content: "What FREQ shows"; }
-}
-
-/* Volle Rechtstexte aus docs/legal (10.12.2026): Tabellen mit eigenen Spaltennamen (am Handy über jeder Zelle),
-   nummerierte Überschriften (das Inhaltsverzeichnis zählt dann nicht noch einmal), Hinweis-Kasten, Datenbank-Pfade */
-@media (max-width: 620px) {
+  /* Volle Rechtstexte: die Spaltennamen stehen an der Zelle (data-l) */
   html[lang] table.daten.tafel tr td[data-l]:not(:first-child)::before { content: attr(data-l); }
 }
-main.nummeriert .inhalt li a::before { content: none; }
-main .anker { display: block; position: relative; height: 0; overflow: hidden; }
-main blockquote {
-  margin: 0 0 16px; padding: 12px 16px; border-left: 3px solid var(--akzent); border-radius: 0 12px 12px 0;
-  background: var(--karte);
+/* Ab Tablet: Kopfzeile bleibt stehen, erste Spalte als Stichwort, Zeilen mit Haarlinie */
+@media (min-width: 621px) {
+  table.daten th {
+    position: sticky; top: var(--kopf-h); z-index: 5; background: var(--bg);
+    padding: 10px 16px 10px 0; color: var(--neben); font-size: 13.5px; font-weight: 600; border-bottom: 1px solid var(--rand-stark);
+  }
+  table.daten td { padding: 13px 16px 13px 0; border-bottom: 1px solid var(--rand); }
+  table.daten th:last-child, table.daten td:last-child { padding-right: 0; }
+  table.daten td:first-child { color: var(--text); font-weight: 600; width: 27%; }
+  table.daten.gruppen td:first-child { width: 40%; }
 }
-main blockquote p:last-child { margin-bottom: 0; }
-main code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em; color: var(--text);
-  background: rgba(255, 255, 255, 0.06); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere;
+
+/* Credits: Quellen der App – je Zeile Quelle und Lizenz als Links, etwas leiser als die Nennung selbst */
+main ul.quellen li { margin-bottom: 11px; }
+main ul.quellen .nenn { color: var(--neben); font-size: 0.9em; white-space: normal; }
+main .fuss-hinweis { color: var(--neben); font-size: 14.5px; margin-top: -6px; }
+
+/* ── Knöpfe: Haupt gefüllt, Zweit Umriss ── */
+a.gross, .gruppen-form button {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+  min-height: 54px; padding: 10px 24px; border: 0; border-radius: 999px;
+  background: var(--akzent); color: var(--akzent-tinte) !important; text-decoration: none !important;
+  font: inherit; font-size: 17px; font-weight: 700; text-align: center; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: background-color 0.12s, transform 0.12s;
 }
-main.nummeriert h3 { font-family: var(--titel); font-weight: 700; font-size: 16px; line-height: 1.35; margin: 34px 0 10px; color: var(--text); }
+a.gross:hover, .gruppen-form button:hover { background: #4fd2ef; }
+a.gross:active, .gruppen-form button:active { transform: scale(0.985); }
+a.gross:focus-visible, .gruppen-form button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 999px; }
+.zweit {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid var(--rand-stark); background: none; color: var(--text); text-decoration: none;
+  font: inherit; font-size: 15.5px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.zweit:hover { border-color: rgba(255, 255, 255, 0.4); }
+@media (prefers-reduced-motion: reduce) { a.gross, .gruppen-form button { transition: none; } }
+
+/* ── Für Gruppen: Wahl, vier Häkchen und ein Knopf zu Telegram (gruppen.js baut nur den t.me-Link, sendet nichts) ── */
+.gruppen-form { margin: 22px 0 14px; padding: 6px 18px 18px; border-radius: 14px; background: var(--flaeche); }
+.gruppen-form fieldset.wahl { border: 0; margin: 0; padding: 12px 0 0; min-width: 0; }
+.gruppen-form fieldset.wahl legend { padding: 0; margin: 0 0 4px; font-weight: 650; font-size: 17px; color: var(--text); }
+.gruppen-form fieldset.wahl label, .gruppen-form label.haken {
+  display: flex; align-items: flex-start; gap: 13px; min-height: 48px; padding: 12px 0; margin: 0;
+  border-top: 1px solid var(--rand); color: var(--fliess); font-size: 16.5px; line-height: 1.45; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.gruppen-form fieldset.wahl label:first-of-type { border-top: 0; }
+.gruppen-form fieldset.wahl label:has(input:checked), .gruppen-form label.haken:has(input:checked) { color: var(--text); }
+.gruppen-form fieldset.wahl + label.haken { border-top-color: var(--rand-stark); }
+/* Eigene Kästchen: in jedem Browser gleich, im Dunkeln klar als „leer“ zu erkennen */
+.gruppen-form input[type="checkbox"], .gruppen-form input[type="radio"] {
+  -webkit-appearance: none; appearance: none; width: 22px; height: 22px; margin: 1px 0 0; flex: none; cursor: pointer;
+  border: 1.5px solid rgba(255, 255, 255, 0.45); background: transparent center / 14px 14px no-repeat;
+}
+.gruppen-form input[type="radio"] { border-radius: 50%; }
+.gruppen-form input[type="checkbox"] { border-radius: 6px; }
+.gruppen-form input[type="radio"]:checked { border-color: var(--akzent); background-image: radial-gradient(circle, var(--akzent) 0 5px, transparent 5.6px); background-size: 100% 100%; }
+.gruppen-form input[type="checkbox"]:checked {
+  border-color: var(--akzent); background-color: var(--akzent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%2304222a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.6 7.4 5.7 10.4 11.4 3.9'/%3E%3C/svg%3E");
+}
+.gruppen-form button { margin-top: 14px; }
+.gruppen-form .status { margin: 12px 0 0; color: var(--text); font-size: 15.5px; }
+.gruppen-form .status:empty { display: none; }
+main .form-hinweis { color: var(--neben); font-size: 14.5px; line-height: 1.55; }
+@media (min-width: 621px) { .gruppen-form { padding: 8px 22px 22px; } .gruppen-form button { width: auto; min-width: 280px; } }
+
+/* ── Fuß ── */
+footer {
+  margin-top: 72px; padding-top: 14px; border-top: 1px solid var(--rand);
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; font-size: 15px; color: var(--neben);
+}
+footer a { display: flex; align-items: center; min-height: 44px; color: var(--fliess); text-decoration: none; }
+footer a:hover { color: var(--text); }
+footer div { grid-column: 1 / -1; margin-top: 12px; font-size: 13.5px; }
+@media (min-width: 700px) {
+  footer { display: flex; flex-wrap: wrap; column-gap: 22px; font-size: 14.5px; }
+  footer div { flex: 0 0 100%; margin-top: 6px; }
+}
+
+@media print {
+  header.kopf { position: static; } header.kopf::before, .nach-oben, .inhalt { display: none; }
+  .marke img.marke-wort { filter: brightness(0); }
+  body { background: #fff; color: #000; }
+  main p, main li, main td, main b, main th, main h1, main h2, main h3, main .stand { color: #000; }
+  .hinweisbox, main ul.kurz, .gruppen-form { background: none; border: 1px solid #999; }
+}
