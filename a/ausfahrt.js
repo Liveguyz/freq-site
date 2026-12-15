@@ -28,6 +28,19 @@
     en: { heute: 'Today', morgen: 'Tomorrow', titel: 'Ride invitation', locale: 'en-GB' },
   };
 
+  // Wortfilter (15.12.2026): derselbe wie in der App (src/utils/nameFilter.ts, als wortfilter.js
+  // erzeugt von tools/wortfilter/bauen.js). Titel und Ort kommen aus dem Link — wer ihn von Hand
+  // baut, könnte sonst alles auf freqconvoi.com schreiben. Fehlt die Datei, bleibt die Seite stumm
+  // statt ungefiltert: dann zeigt sie weder Titel noch Ort.
+  var WF = typeof module !== 'undefined' && module.exports ? require('./wortfilter.js') : window.FREQWortfilter;
+  function erlaubt(s) {
+    if (!s) return true;
+    return !!WF && WF.isNameAllowed(WF.cleanName(s));
+  }
+  function gefiltert(s) {
+    return erlaubt(s) ? s : '';
+  }
+
   function text(roh, max) {
     if (typeof roh !== 'string') return '';
     // Steuerzeichen raus, Leerraum zusammen, gekürzt wie in der App.
@@ -57,7 +70,7 @@
     var key = werte.k || '';
     if (!ID_RE.test(id) || !KEY_RE.test(key)) return null;
     var z = /^[0-9]{9,11}$/.test(werte.z || '') ? Number(werte.z) * 1000 : null;
-    return { id: id, key: key, titel: text(werte.t, TITEL_MAX), zeit: z, ort: text(werte.m, ORT_MAX) };
+    return { id: id, key: key, titel: gefiltert(text(werte.t, TITEL_MAX)), zeit: z, ort: gefiltert(text(werte.m, ORT_MAX)) };
   }
 
   /** Was die App liest (ausfahrtLinkLesen). */
