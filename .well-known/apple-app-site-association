@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["6CU58YY69Z.com.freq.convoi"],
+        "components": [
+          { "/": "/a", "comment": "Ausfahrt-Link ohne Schrägstrich (Android: path /a)" },
+          { "/": "/a/*", "comment": "Ausfahrt-Link https://freqconvoi.com/a/#id=…&k=… (Android: pathPrefix /a/)" },
+          { "/": "/f", "comment": "Freundes-Link ohne Schrägstrich (Android: path /f)" },
+          { "/": "/f/*", "comment": "Freundes-Link https://freqconvoi.com/f/#CODE (Android: pathPrefix /f/)" }
+        ]
+      }
+    ]
+  }
+}
