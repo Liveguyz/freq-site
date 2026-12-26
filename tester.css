@@ -77,6 +77,8 @@ main.tester .auto::after {
 /* ── iPhone: ehrlicher Hinweis. Computer: QR-Code zum Handy. ── */
 /* Ohne TestFlight-Link (und ohne JavaScript) „kommt bald“, mit Link der Knopf (tester.js TESTFLIGHT). */
 html:not([data-iphone="da"]) .iphone-da, html[data-iphone="da"] .iphone-bald { display: none; }
+/* Was nur fürs iPhone gilt */
+html:not([data-geraet="ios"]) .nur-iphone { display: none; }
 /* iPhone: dieselbe Skala mit zwei Schritten */
 .leiste.zwei li[data-fuer="tf"]::before { left: 0; }
 .leiste.zwei li[data-fuer="freq"] { text-align: right; }
