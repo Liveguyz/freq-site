@@ -77,6 +77,12 @@ main.tester .auto::after {
 /* ── iPhone: ehrlicher Hinweis. Computer: QR-Code zum Handy. ── */
 /* Ohne TestFlight-Link (und ohne JavaScript) „kommt bald“, mit Link der Knopf (tester.js TESTFLIGHT). */
 html:not([data-iphone="da"]) .iphone-da, html[data-iphone="da"] .iphone-bald { display: none; }
+/* iPhone: dieselbe Skala mit zwei Schritten */
+.leiste.zwei li[data-fuer="tf"]::before { left: 0; }
+.leiste.zwei li[data-fuer="freq"] { text-align: right; }
+.leiste.zwei li[data-fuer="freq"]::before { left: calc(100% - 1px); }
+#ios-ablauf[data-stufe="freq"] .leiste::after { width: calc(100% + 2px); }
+#ios-ablauf .habe { display: block; width: 100%; margin-top: 12px; }
 main.tester .tester-buehne p.adresse { margin: -10px 0 0; color: var(--text); font-size: 18px; font-weight: 650; overflow-wrap: anywhere; }
 .am-computer { display: grid; gap: 22px; align-items: center; }
 .am-computer img { display: block; width: 168px; height: 168px; padding: 8px; border-radius: 10px; background: #fff; }

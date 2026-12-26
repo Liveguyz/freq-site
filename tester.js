@@ -50,7 +50,6 @@
   // Nur ein echter TestFlight-Link schaltet den iPhone-Teil an; ?iphone=1 zeigt ihn lokal zum Ansehen.
   const testflight = /^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+$/.test(TESTFLIGHT) ? TESTFLIGHT : lokal && q.get('iphone') === '1' ? 'https://testflight.apple.com/join/BEISPIEL' : '';
   html.dataset.iphone = testflight ? 'da' : 'bald';
-  if (testflight) { const a = document.getElementById('testflight'); if (a) a.href = testflight; }
   html.dataset.geraet = geraet;
 
   // Links setzen (Gruppen- und Testlink, Installieren je nach Gerät)
@@ -130,6 +129,33 @@
   // Am Computer feuert beim Tab-Wechsel nicht immer visibilitychange (z. B. zweites Fenster): focus nach blur zählt auch
   window.addEventListener('blur', () => { warWeg = true; });
   window.addEventListener('focus', zurueck);
+
+  // iPhone mit TestFlight-Link: zwei Schritte (TestFlight laden → FREQ installieren). Ob TestFlight schon da ist, verrät iOS
+  // einer Webseite nicht; darum fragt der erste Schritt und merkt sich, dass man im App Store war. Zurück auf der Seite
+  // steht der zweite Schritt da. Öffnen muss man TestFlight mit einem Tipp: ohne ihn bliebe man in Safari hängen.
+  const iosAblauf = document.getElementById('ios-ablauf');
+  if (iosAblauf && testflight) {
+    const IOS_SPEICHER = 'freq-tester-ios-v1';
+    const stand = () => { try { const s = JSON.parse(localStorage.getItem(IOS_SPEICHER) || 'null'); return s && Date.now() - s.t < ALT_MS ? s.schritt : 'tf'; } catch (e) { return 'tf'; } };
+    const merke = (schritt) => { try { localStorage.setItem(IOS_SPEICHER, JSON.stringify({ t: Date.now(), schritt })); } catch (e) { /* privater Modus */ } };
+    const zeigeIos = (name, fokus) => {
+      iosAblauf.dataset.stufe = name;
+      for (const s of iosAblauf.querySelectorAll('.stufe')) s.hidden = s.dataset.stufe !== name;
+      for (const li of iosAblauf.querySelectorAll('.leiste li')) {
+        li.classList.toggle('aktiv', li.dataset.fuer === name);
+        li.classList.toggle('fertig', name === 'freq' && li.dataset.fuer === 'tf');
+      }
+      if (fokus) { const h = iosAblauf.querySelector('.stufe[data-stufe="' + name + '"] h2'); if (h) h.focus({ preventScroll: true }); }
+    };
+    iosAblauf.querySelector('[data-ios="freq"]').href = ziel(testflight);
+    iosAblauf.addEventListener('click', (e) => {
+      const a = e.target.closest('[data-ios]');
+      if (a && a.dataset.ios === 'tf') { merke('freq'); setTimeout(() => zeigeIos('freq'), 600); }
+      if (e.target.closest('.habe')) { merke('freq'); zeigeIos('freq', true); }
+      if (e.target.closest('.vonvorn')) { merke('tf'); zeigeIos('tf', true); }
+    });
+    zeigeIos(stand());
+  }
 
   // Gerät: iPhone → ehrlicher Hinweis; Computer → QR-Code, auf Wunsch trotzdem hier weiter
   const ios = document.getElementById('nur-ios');

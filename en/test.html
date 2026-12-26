@@ -66,11 +66,23 @@
         <p>The test version is Android only for now. Got an Android phone too? Open this address there:</p>
         <p class="adresse">freqconvoi.com/en/test.html</p>
       </div>
-      <div class="iphone-da">
-        <h2>Test FREQ on your iPhone</h2>
-        <p>The button opens <b>TestFlight</b>, Apple’s app for test versions. There, tap <b>“Accept”</b>, then <b>“Install”</b>.</p>
-        <a class="gross" id="testflight" href="https://apps.apple.com/app/testflight/id899247664" rel="noopener">Test FREQ</a>
-        <p class="klein">Don’t have TestFlight yet? <a href="https://apps.apple.com/app/testflight/id899247664" rel="noopener">Get it here first</a>, then come back.</p>
+      <div class="iphone-da" id="ios-ablauf">
+        <ol class="leiste zwei" aria-hidden="true">
+          <li data-fuer="tf">TestFlight</li>
+          <li data-fuer="freq">FREQ</li>
+        </ol>
+        <div class="stufe" data-stufe="tf">
+          <h2 tabindex="-1">First, get TestFlight</h2>
+          <p>Apple’s free app for test versions. Then come back here; the page continues by itself.</p>
+          <a class="gross" data-ios="tf" href="https://apps.apple.com/app/testflight/id899247664">Get TestFlight</a>
+          <button type="button" class="habe zweit">I already have TestFlight</button>
+        </div>
+        <div class="stufe" data-stufe="freq">
+          <h2 tabindex="-1">Now get FREQ</h2>
+          <p>TestFlight opens. There, tap <b>“Accept”</b>, then <b>“Install”</b>.</p>
+          <a class="gross" data-ios="freq" href="https://apps.apple.com/app/testflight/id899247664">Install FREQ</a>
+          <p class="klein wege"><button type="button" class="vonvorn">TestFlight still missing?</button></p>
+        </div>
       </div>
     </section>
 

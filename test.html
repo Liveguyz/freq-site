@@ -66,11 +66,23 @@
         <p>Die Test-Version gibt es derzeit nur für Android. Hast du auch ein Android-Handy? Dann öffne dort diese Adresse:</p>
         <p class="adresse">freqconvoi.com/test.html</p>
       </div>
-      <div class="iphone-da">
-        <h2>FREQ auf dem iPhone testen</h2>
-        <p>Der Knopf öffnet <b>TestFlight</b>, Apples App für Test-Versionen. Tippe dort auf <b>„Akzeptieren“</b> und dann auf <b>„Installieren“</b>.</p>
-        <a class="gross" id="testflight" href="https://apps.apple.com/app/testflight/id899247664" rel="noopener">FREQ testen</a>
-        <p class="klein">Du hast TestFlight noch nicht? <a href="https://apps.apple.com/app/testflight/id899247664" rel="noopener">Zuerst hier laden</a>, dann hierher zurück.</p>
+      <div class="iphone-da" id="ios-ablauf">
+        <ol class="leiste zwei" aria-hidden="true">
+          <li data-fuer="tf">TestFlight</li>
+          <li data-fuer="freq">FREQ</li>
+        </ol>
+        <div class="stufe" data-stufe="tf">
+          <h2 tabindex="-1">Zuerst TestFlight laden</h2>
+          <p>Apples kostenlose App für Test-Versionen. Danach komm hierher zurück, die Seite macht von selbst weiter.</p>
+          <a class="gross" data-ios="tf" href="https://apps.apple.com/app/testflight/id899247664">TestFlight laden</a>
+          <button type="button" class="habe zweit">TestFlight habe ich schon</button>
+        </div>
+        <div class="stufe" data-stufe="freq">
+          <h2 tabindex="-1">Jetzt FREQ holen</h2>
+          <p>TestFlight öffnet sich. Tippe dort auf <b>„Akzeptieren“</b> und dann auf <b>„Installieren“</b>.</p>
+          <a class="gross" data-ios="freq" href="https://apps.apple.com/app/testflight/id899247664">FREQ installieren</a>
+          <p class="klein wege"><button type="button" class="vonvorn">TestFlight fehlt noch?</button></p>
+        </div>
       </div>
     </section>
 
