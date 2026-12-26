@@ -9,7 +9,7 @@
   const MODUS = 'gruppe';
   // Der öffentliche TestFlight-Link fürs iPhone ('https://testflight.apple.com/join/…', aus App Store Connect › TestFlight ›
   // Freunde › Öffentlicher Link). Leer: Auf dem iPhone steht weiter „kommt bald“ (26.12.2026).
-  const TESTFLIGHT = '';
+  const TESTFLIGHT = 'https://testflight.apple.com/join/GTkkYTzg';
   // ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 
   const PAKET = 'com.freq.convoi';
