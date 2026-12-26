@@ -7,6 +7,9 @@
   // 'gruppe' = geschlossener Test mit Google-Gruppe (heute). 'offen' = offener Test (erst nach dem Produktionszugang
   // möglich): dann fällt die Gruppe weg, der erste Knopf führt direkt zur Play-Testseite.
   const MODUS = 'gruppe';
+  // Der öffentliche TestFlight-Link fürs iPhone ('https://testflight.apple.com/join/…', aus App Store Connect › TestFlight ›
+  // Freunde › Öffentlicher Link). Leer: Auf dem iPhone steht weiter „kommt bald“ (26.12.2026).
+  const TESTFLIGHT = '';
   // ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 
   const PAKET = 'com.freq.convoi';
@@ -44,6 +47,10 @@
   if (!ablauf) return;
   html.classList.add('js'); html.classList.remove('js-frueh');
   html.dataset.modus = modus;
+  // Nur ein echter TestFlight-Link schaltet den iPhone-Teil an; ?iphone=1 zeigt ihn lokal zum Ansehen.
+  const testflight = /^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+$/.test(TESTFLIGHT) ? TESTFLIGHT : lokal && q.get('iphone') === '1' ? 'https://testflight.apple.com/join/BEISPIEL' : '';
+  html.dataset.iphone = testflight ? 'da' : 'bald';
+  if (testflight) { const a = document.getElementById('testflight'); if (a) a.href = testflight; }
   html.dataset.geraet = geraet;
 
   // Links setzen (Gruppen- und Testlink, Installieren je nach Gerät)

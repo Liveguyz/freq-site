@@ -75,6 +75,8 @@ main.tester .auto::after {
 @media (prefers-reduced-motion: reduce) { main.tester .auto::after { animation: none; background: var(--rand-stark); } }
 
 /* ── iPhone: ehrlicher Hinweis. Computer: QR-Code zum Handy. ── */
+/* Ohne TestFlight-Link (und ohne JavaScript) „kommt bald“, mit Link der Knopf (tester.js TESTFLIGHT). */
+html:not([data-iphone="da"]) .iphone-da, html[data-iphone="da"] .iphone-bald { display: none; }
 main.tester .tester-buehne p.adresse { margin: -10px 0 0; color: var(--text); font-size: 18px; font-weight: 650; overflow-wrap: anywhere; }
 .am-computer { display: grid; gap: 22px; align-items: center; }
 .am-computer img { display: block; width: 168px; height: 168px; padding: 8px; border-radius: 10px; background: #fff; }
